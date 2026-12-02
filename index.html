@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INNOVA | Emprendimiento Digital Juvenil</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<!-- NAVBAR en 3 zonas: logo | menú | buscador + Quiz -->
+<header class="nav"><div class="wrap">
+  <a class="logo" data-go="inicio" href="#">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#111827"/><path d="M7 26V10l10 10V8" fill="none" stroke="#2563eb" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M17 26l10-14" stroke="#f97316" stroke-width="4" stroke-linecap="round"/><circle cx="27" cy="9" r="2.6" fill="#f97316"/></svg>
+    <span>INNO<em>VA</em></span></a>
+  <button id="burger" aria-label="Menú">☰</button>
+  <div id="panel" class="panel"><ul id="menu" class="menu"></ul>
+  <div class="right">
+    <div class="search"><input id="q" type="search" placeholder="Buscar: crea, canva, drop, roi…" autocomplete="off"><ul id="sug"></ul></div>
+    <button class="btn red cta-btn" data-go="quiz"><i data-lucide="target"></i><span class="lbl">Test de Perfil (Quiz)</span><span class="lbl-s">Quiz</span></button>
+  </div></div>
+</div></header>
+
+<main class="container">
+<!-- INICIO -->
+<section class="view" id="v-inicio">
+  <div class="hero"><div class="hero-in">
+    <span class="tag">Emprendimiento Digital Juvenil</span>
+    <h1>Tu laptop es tu primera empresa: <em>emprende en digital antes de graduarte.</em></h1>
+    <p>Aprende, valida y monetiza con herramientas gratuitas. Elige un modelo, sigue la ruta y lanza tu primer proyecto real este mes.</p>
+    <div class="row"><button class="btn red" data-go="quiz">Hacer el Test de Perfil</button><button class="btn blue" data-go="modelos">Explorar Modelos de Negocio</button></div>
+  </div></div>
+  <div class="statbar">
+    <div><span class="badge"><i data-lucide="layers"></i></span><b>9</b>Modelos Rentables</div>
+    <div><span class="badge ok"><i data-lucide="wallet"></i></span><b class="zero-t">$0</b>Desde $0 USD</div>
+    <div><span class="badge"><i data-lucide="graduation-cap"></i></span><b>100%</b>Cursos 100% Gratis</div>
+    <div><span class="badge"><i data-lucide="trophy"></i></span><b>6</b>Casos Reales</div>
+  </div>
+  <div class="grid" id="stats"></div>
+  <h2><span class="ib"><i data-lucide="calculator"></i></span>Simulador de arranque</h2>
+  <div class="card sim">
+    <label>Tiempo disponible por semana
+      <select id="sim-h"><option value="5">Hasta 5 h</option><option value="10">5 a 10 h</option><option value="20">Más de 10 h</option></select></label>
+    <label>Presupuesto inicial
+      <select id="sim-b"><option value="0">$0 USD</option><option value="50">$50 USD</option><option value="200">$200+ USD</option></select></label>
+    <div id="sim-out" class="chips"></div>
+  </div>
+  <h2><span class="ib"><i data-lucide="lightbulb"></i></span>¿Qué es el emprendimiento digital?</h2>
+  <div class="card intro">
+    <div class="introtop">
+      <p class="lead">Emprender en digital es construir un negocio cuyo producto, servicio o audiencia vive en internet. No necesitas local, empleados ni grandes inversiones: necesitas un problema real que resolver, una laptop y constancia. Como estudiante tienes ventajas que muchos adultos ya no tienen.</p>
+      <svg class="deco" viewBox="0 0 220 120" aria-hidden="true"><g fill="#2563eb"><rect x="10" y="80" width="28" height="30" rx="4"/><rect x="48" y="62" width="28" height="48" rx="4"/><rect x="86" y="44" width="28" height="66" rx="4"/></g><g fill="#f97316"><rect x="124" y="26" width="28" height="84" rx="4"/><rect x="162" y="8" width="28" height="102" rx="4"/></g></svg>
+    </div>
+    <div class="grid" id="ventajas"></div>
+    <h3 style="margin-top:20px">Tu ruta rápida en 5 pasos</h3>
+    <div class="route" id="route"></div>
+    <button class="btn ghost" data-go="fundamentos#que">Ver guía completa en Fundamentos</button>
+  </div>
+</section>
+
+<!-- FUNDAMENTOS -->
+<section class="view" id="v-fundamentos">
+  <h2 id="que"><span class="ib"><i data-lucide="lightbulb"></i></span>¿Qué es emprender digitalmente?</h2>
+  <div class="split"><div class="card" id="mentalidad"></div>
+    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Jóvenes trabajando con laptops" loading="lazy" onerror="this.onerror=null;this.src=FB"></div>
+  <h2 id="pasos"><span class="ib"><i data-lucide="list-checks"></i></span>Guía paso a paso (6 etapas)</h2>
+  <div class="grid" id="steps"></div>
+  <h2 id="mvp"><span class="ib"><i data-lucide="flask-conical"></i></span>Validación de ideas (MVP) sin gastar dinero</h2>
+  <div class="split rev"><img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=800&q=80" alt="Equipo validando ideas con notas" loading="lazy" onerror="this.onerror=null;this.src=FB"><div class="card" id="mvpbox"></div></div>
+  <h2 id="glosario"><span class="ib"><i data-lucide="book-open"></i></span>Glosario emprendedor (20 términos)</h2>
+  <input id="gq" class="input" placeholder="Filtrar por texto…">
+  <div class="abc" id="abc"></div>
+  <div class="grid" id="gloss"></div>
+</section>
+
+<section class="view" id="v-modelos"><h2><span class="ib"><i data-lucide="layers"></i></span>Modelos de negocio</h2><div class="grid wide" id="models"></div></section>
+
+<section class="view" id="v-herramientas">
+  <h2><span class="ib"><i data-lucide="wrench"></i></span>Herramientas</h2><div id="tools"></div>
+  <h2 id="cursos"><span class="ib"><i data-lucide="graduation-cap"></i></span>Academia gratuita: cursos certificados</h2><div class="grid wide" id="courses"></div>
+</section>
+
+<section class="view" id="v-casos"><h2><span class="ib"><i data-lucide="trophy"></i></span>Casos de éxito</h2><div class="grid wide" id="cases"></div></section>
+<section class="view" id="v-quiz"><h2><span class="ib"><i data-lucide="target"></i></span>Test de perfil emprendedor</h2><div class="card" id="quiz"></div></section>
+
+<!-- NOTICIAS: RSS automático + publicación manual -->
+<section class="view" id="v-noticias">
+  <div class="nhead"><h2><span class="ib"><i data-lucide="newspaper"></i></span>Noticias de startups y tech</h2>
+    <div class="row" style="margin:0"><button class="btn ghost" id="nrefresh"><i data-lucide="refresh-cw"></i>Actualizar titulares</button><button class="btn ghost" id="nadd"><i data-lucide="plus"></i>Publicar noticia</button></div></div>
+  <p id="nstatus" class="lead"></p>
+  <div class="grid wide" id="news"></div>
+</section>
+
+<section class="view" id="v-comunidad">
+  <h2><span class="ib"><i data-lucide="message-square"></i></span>Foro de experiencias y consejos</h2>
+  <div class="card">
+    <input id="p-name" class="input" placeholder="Tu nombre" maxlength="40">
+    <textarea id="p-text" class="input" rows="3" placeholder="Comparte tu experiencia, consejo o reseña…" maxlength="500"></textarea>
+    <button class="btn blue" id="p-send">Publicar</button>
+  </div>
+  <div id="posts"></div>
+</section>
+</main>
+
+<!-- Modal de video -->
+<div id="modal" class="modal"><div class="mbox"><button id="mx" class="mclose" aria-label="Cerrar">✕</button><div id="mbody"></div></div></div>
+<!-- Modal publicar noticia -->
+<div id="nm" class="modal"><div class="mbox" style="max-width:560px"><button id="nx" class="mclose" aria-label="Cerrar">✕</button>
+  <h3>Publicar noticia</h3>
+  <input id="n-t" class="input" placeholder="Título" maxlength="120">
+  <input id="n-c" class="input" placeholder="Categoría (ej. IA, Startups)" maxlength="30">
+  <input id="n-i" class="input" placeholder="URL de imagen (opcional, https://…)">
+  <textarea id="n-r" class="input" rows="3" placeholder="Resumen" maxlength="300"></textarea>
+  <input id="n-u" class="input" placeholder="Enlace a la fuente (https://…)">
+  <p id="n-err" class="lead" style="color:#fca5a5"></p>
+  <button class="btn blue" id="n-save">Guardar noticia</button></div></div>
+
+<footer class="foot"><div id="foot-nav" class="foot-nav"></div><p>© 2026 INNOVA · Proyecto académico de Ingeniería en Software · Emprendimiento Digital Juvenil</p></footer>
+<script src="app.js"></script>
+<script>
+/* Diagnóstico: avisa si no se cargaron styles.css o app.js (deben estar en la misma carpeta que index.html) */
+window.addEventListener('load',function(){var f=[];
+ if(getComputedStyle(document.body).backgroundColor!=='rgb(10, 15, 28)')f.push('styles.css');
+ if(typeof go==='undefined')f.push('app.js');
+ if(f.length){var d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:999;background:#e11d48;color:#fff;padding:12px;font:16px sans-serif;text-align:center';
+  d.textContent='No se encontró: '+f.join(' y ')+'. Deben estar en la MISMA carpeta que index.html y llamarse exactamente así.';document.body.prepend(d)}});
+</script>
+</body>
+</html>
