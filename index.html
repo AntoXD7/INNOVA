@@ -5,13 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>INNOVA | Emprendimiento Digital Juvenil</title>
 <link rel="stylesheet" href="styles.css">
-<script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
 <!-- NAVBAR en 3 zonas: logo | menú | buscador + Quiz -->
 <header class="nav"><div class="wrap">
   <a class="logo" data-go="inicio" href="#">
-    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#111827"/><path d="M7 26V10l10 10V8" fill="none" stroke="#2563eb" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M17 26l10-14" stroke="#f97316" stroke-width="4" stroke-linecap="round"/><circle cx="27" cy="9" r="2.6" fill="#f97316"/></svg>
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#111827"/><path d="M7 26V10l10 10V8" fill="none" stroke="#2563eb" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M17 26l10-14" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/><circle cx="27" cy="9" r="2.6" fill="#f59e0b"/></svg>
     <span>INNO<em>VA</em></span></a>
   <button id="burger" aria-label="Menú">☰</button>
   <div id="panel" class="panel"><ul id="menu" class="menu"></ul>
@@ -27,46 +26,43 @@
   <div class="hero"><div class="hero-in">
     <span class="tag">Emprendimiento Digital Juvenil</span>
     <h1>Tu laptop es tu primera empresa: <em>emprende en digital antes de graduarte.</em></h1>
-    <p>Aprende, valida y monetiza con herramientas gratuitas. Elige un modelo, sigue la ruta y lanza tu primer proyecto real este mes.</p>
+    <p>Aprende, prueba tu idea y gana tus primeros ingresos con herramientas gratuitas. Elige un modelo, sigue la ruta y lanza tu primer proyecto real este mes.</p>
     <div class="row"><button class="btn red" data-go="quiz">Hacer el Test de Perfil</button><button class="btn blue" data-go="modelos">Explorar Modelos de Negocio</button></div>
   </div></div>
-  <div class="statbar">
-    <div><span class="badge"><i data-lucide="layers"></i></span><b>9</b>Modelos Rentables</div>
-    <div><span class="badge ok"><i data-lucide="wallet"></i></span><b class="zero-t">$0</b>Desde $0 USD</div>
-    <div><span class="badge"><i data-lucide="graduation-cap"></i></span><b>100%</b>Cursos 100% Gratis</div>
-    <div><span class="badge"><i data-lucide="trophy"></i></span><b>6</b>Casos Reales</div>
-  </div>
-  <div class="grid" id="stats"></div>
-  <h2><span class="ib"><i data-lucide="calculator"></i></span>Simulador de arranque</h2>
-  <div class="card sim">
-    <label>Tiempo disponible por semana
-      <select id="sim-h"><option value="5">Hasta 5 h</option><option value="10">5 a 10 h</option><option value="20">Más de 10 h</option></select></label>
-    <label>Presupuesto inicial
-      <select id="sim-b"><option value="0">$0 USD</option><option value="50">$50 USD</option><option value="200">$200+ USD</option></select></label>
-    <div id="sim-out" class="chips"></div>
-  </div>
+
   <h2><span class="ib"><i data-lucide="lightbulb"></i></span>¿Qué es el emprendimiento digital?</h2>
   <div class="card intro">
     <div class="introtop">
-      <p class="lead">Emprender en digital es construir un negocio cuyo producto, servicio o audiencia vive en internet. No necesitas local, empleados ni grandes inversiones: necesitas un problema real que resolver, una laptop y constancia. Como estudiante tienes ventajas que muchos adultos ya no tienen.</p>
-      <svg class="deco" viewBox="0 0 220 120" aria-hidden="true"><g fill="#2563eb"><rect x="10" y="80" width="28" height="30" rx="4"/><rect x="48" y="62" width="28" height="48" rx="4"/><rect x="86" y="44" width="28" height="66" rx="4"/></g><g fill="#f97316"><rect x="124" y="26" width="28" height="84" rx="4"/><rect x="162" y="8" width="28" height="102" rx="4"/></g></svg>
+      <p class="lead">Emprender en digital es construir un negocio cuyo producto, servicio o audiencia vive en internet. No necesitas local, empleados ni grandes inversiones: necesitas un problema real que resolver, un nicho al que ayudar, una laptop y constancia. Como estudiante tienes ventajas que muchos adultos ya no tienen.</p>
+      <svg class="deco" viewBox="0 0 220 120" aria-hidden="true"><g fill="#2563eb"><rect x="10" y="80" width="28" height="30" rx="4"/><rect x="48" y="62" width="28" height="48" rx="4"/><rect x="86" y="44" width="28" height="66" rx="4"/></g><g fill="#06b6d4"><rect x="124" y="26" width="28" height="84" rx="4"/></g><g fill="#f59e0b"><rect x="162" y="8" width="28" height="102" rx="4"/></g></svg>
     </div>
+    <h3 class="sub"><i data-lucide="trophy"></i>Ventajas de emprender en digital</h3>
     <div class="grid" id="ventajas"></div>
-    <h3 style="margin-top:20px">Tu ruta rápida en 5 pasos</h3>
+    <h3 class="sub"><i data-lucide="rocket"></i>Tu ruta rápida en 5 pasos</h3>
     <div class="route" id="route"></div>
-    <button class="btn ghost" data-go="fundamentos#que">Ver guía completa en Fundamentos</button>
+    <button class="btn ghost" data-go="fundamentos">Ver los 4 pilares en Fundamentos</button>
+  </div>
+
+  <h2><span class="ib"><i data-lucide="sparkles"></i></span>Pilares para empezar hoy</h2>
+  <div class="grid" id="stats"></div>
+
+  <h2><span class="ib"><i data-lucide="calculator"></i></span>Simulador de arranque</h2>
+  <div class="card simbox">
+    <p class="lead" style="margin-top:0">Responde 4 preguntas y te abrimos la ficha del modelo que mejor encaja contigo.</p>
+    <div class="simgrid">
+      <label>Tiempo disponible por semana<select id="s-h"><option value="0">Menos de 5 h</option><option value="1">5 a 10 h</option><option value="2">Más de 10 h</option></select></label>
+      <label>Presupuesto inicial<select id="s-b"><option value="0">$0 USD</option><option value="1">$10 a $50 USD</option><option value="2">Más de $50 USD</option></select></label>
+      <label>Nivel de experiencia<select id="s-l"><option value="0">Principiante desde cero</option><option value="1">Intermedio</option><option value="2">Con conocimientos técnicos</option></select></label>
+      <label>Área de mayor interés<select id="s-a"><option value="0">Crear contenido y redes</option><option value="1">Diseño y creatividad</option><option value="2">Programación y tecnología</option><option value="3">Ventas y comercio</option></select></label>
+    </div>
+    <button class="btn red" id="s-go"><i data-lucide="target"></i>Descubrir mi modelo ideal</button>
   </div>
 </section>
 
-<!-- FUNDAMENTOS -->
+<!-- FUNDAMENTOS: 4 pilares antes de emprender -->
 <section class="view" id="v-fundamentos">
-  <h2 id="que"><span class="ib"><i data-lucide="lightbulb"></i></span>¿Qué es emprender digitalmente?</h2>
-  <div class="split"><div class="card" id="mentalidad"></div>
-    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Jóvenes trabajando con laptops" loading="lazy" onerror="this.onerror=null;this.src=FB"></div>
-  <h2 id="pasos"><span class="ib"><i data-lucide="list-checks"></i></span>Guía paso a paso (6 etapas)</h2>
-  <div class="grid" id="steps"></div>
-  <h2 id="mvp"><span class="ib"><i data-lucide="flask-conical"></i></span>Validación de ideas (MVP) sin gastar dinero</h2>
-  <div class="split rev"><img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=800&q=80" alt="Equipo validando ideas con notas" loading="lazy" onerror="this.onerror=null;this.src=FB"><div class="card" id="mvpbox"></div></div>
+  <p class="lead">Antes de elegir un modelo de negocio, construye estas 4 bases. Cada pilar incluye ideas prácticas y un ejercicio que puedes hacer hoy.</p>
+  <div id="pilares"></div>
   <h2 id="glosario"><span class="ib"><i data-lucide="book-open"></i></span>Glosario emprendedor (20 términos)</h2>
   <input id="gq" class="input" placeholder="Filtrar por texto…">
   <div class="abc" id="abc"></div>
@@ -120,7 +116,7 @@
 <script>
 /* Diagnóstico: avisa si no se cargaron styles.css o app.js (deben estar en la misma carpeta que index.html) */
 window.addEventListener('load',function(){var f=[];
- if(getComputedStyle(document.body).backgroundColor!=='rgb(10, 15, 28)')f.push('styles.css');
+ if(getComputedStyle(document.body).backgroundColor!=='rgb(11, 15, 25)')f.push('styles.css');
  if(typeof go==='undefined')f.push('app.js');
  if(f.length){var d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:999;background:#e11d48;color:#fff;padding:12px;font:16px sans-serif;text-align:center';
   d.textContent='No se encontró: '+f.join(' y ')+'. Deben estar en la MISMA carpeta que index.html y llamarse exactamente así.';document.body.prepend(d)}});
