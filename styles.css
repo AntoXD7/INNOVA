@@ -266,3 +266,11 @@ svg.lucide{width:1em;height:1em;flex:none}
 .avwrap{flex:none;border:3px solid var(--cyan);box-shadow:0 8px 20px rgba(0,0,0,.6),0 0 0 4px rgba(6,182,212,.18);background:linear-gradient(135deg,#1e3a8a,#0e7490)}
 .avwrap img{object-position:top center}
 .plink{display:inline-block;margin-top:6px;color:#67e8f9;font-size:.85rem;text-decoration:underline}
+
+/* ===== v7.1: cursos agrupados por categoría (el contenedor es un bloque; cada categoría trae su propia cuadrícula) ===== */
+#courses{display:block}
+#courses .catitle{margin:34px 0 14px}#courses .catitle:first-child{margin-top:10px}
+#courses .grid{align-items:stretch}
+#courses .card{display:flex;flex-direction:column}
+#courses .card .btn{margin-top:auto;align-self:flex-start}
+#courses .card ul{margin-bottom:16px}
