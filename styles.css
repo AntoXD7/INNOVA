@@ -232,3 +232,37 @@ svg.lucide{width:1em;height:1em;flex:none}
 .avwrap{width:84px;height:84px;border-radius:50%;border:3px solid var(--bg2);margin:-42px 0 8px 8px;position:relative;z-index:3;overflow:hidden;background:var(--bg)}
 .avwrap img,.avwrap svg{width:100%;height:100%;object-fit:cover;display:block}
 #mbody h4{margin:14px 0 4px;color:#67e8f9}#mbody p{color:#cbd5e1}
+
+/* ===== v6: ficha individual de modelo, guía de 6 etapas, cursos por categoría ===== */
+.mtop{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.mchips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--bg2);color:#cbd5e1;border:1px solid var(--line);border-bottom:3px solid #1f2937;border-radius:20px;padding:6px 12px;font-size:.8rem;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.chip:hover{transform:translateY(-2px);border-color:var(--cyan);box-shadow:0 6px 14px rgba(6,182,212,.2)}.chip:active{transform:translateY(2px);border-bottom-width:1px}
+.chip.on{background:var(--blue);color:#fff;border-color:#1e3a8a}
+.mhero{position:relative;border-radius:16px;overflow:hidden;min-height:260px;display:flex;align-items:flex-end;background:linear-gradient(135deg,#0c2d5e,#0B0F19);border:1px solid var(--line)}
+.mhero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mhero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,15,25,.96) 15%,rgba(11,15,25,.35))}
+.mhero-in{position:relative;z-index:2;padding:26px;max-width:760px}.mhero-in h1{font-size:clamp(1.6rem,4vw,2.6rem);margin:10px 0 6px}.mhero-in p{color:#cbd5e1;margin:0}
+.mhero .ibadge{position:static;display:inline-grid;margin-right:8px;vertical-align:middle}
+.mblock{margin-top:8px}.mblock h2{margin-top:30px}
+.proscons{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.proscons .pro{border-top:3px solid var(--cyan)}.proscons .con{border-top:3px solid var(--red)}
+.proscons ul{list-style:none;padding:0}.proscons li{padding:6px 0 6px 26px;position:relative;color:#cbd5e1}
+.proscons .pro li::before{content:"✓";position:absolute;left:4px;color:var(--cyan);font-weight:700}.proscons .con li::before{content:"–";position:absolute;left:6px;color:var(--red);font-weight:700}
+.mnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:32px 0 6px}
+.ejbox{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}.ejbox b{color:#67e8f9;font-size:.85rem}.ejbox p{margin:4px 0 0;color:#cbd5e1}
+.step .chk li{font-size:.92rem}
+.catitle{display:flex;align-items:center;gap:10px;margin:26px 0 12px;font-size:1.25rem}
+@media(max-width:700px){.proscons{grid-template-columns:1fr}.mhero{min-height:220px}}
+
+/* ===== v7: pilares como botones 3D, retratos con anillo, enlace del popover ===== */
+.pbtn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;width:100%;color:#fff;font:inherit;cursor:pointer;background:var(--bg2);border:1px solid var(--line);border-top:3px solid var(--cyan);border-bottom:5px solid #0e7490;border-radius:14px;padding:18px;box-shadow:0 4px 0 rgba(6,182,212,.35),inset 0 1px 0 rgba(255,255,255,.06);transition:transform .15s ease,box-shadow .15s ease,filter .15s ease,border-color .15s ease}
+.pbtn h3{margin:6px 0 0;font-size:1.05rem}.pbtn p{margin:0;color:var(--mut);font-size:.9rem}
+.pbtn .go{margin-top:8px;color:#67e8f9;font-weight:700;font-size:.85rem}
+.pbtn .ib{width:46px;height:46px}.pbtn .ib svg{width:24px;height:24px}
+.pbtn:hover{transform:translateY(-2px);filter:brightness(1.1);border-color:var(--cyan);box-shadow:0 6px 0 rgba(6,182,212,.45),0 10px 22px rgba(6,182,212,.22),inset 0 1px 0 rgba(255,255,255,.1)}
+.pbtn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(6,182,212,.35);border-bottom-width:3px}
+.pbtn:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.avwrap{flex:none;border:3px solid var(--cyan);box-shadow:0 8px 20px rgba(0,0,0,.6),0 0 0 4px rgba(6,182,212,.18);background:linear-gradient(135deg,#1e3a8a,#0e7490)}
+.avwrap img{object-position:top center}
+.plink{display:inline-block;margin-top:6px;color:#67e8f9;font-size:.85rem;text-decoration:underline}

@@ -14,26 +14,27 @@ const IFR=(id,t)=>`<iframe src="https://www.youtube.com/embed/${id}" title="${es
 /* ===== MENÚ (multinivel). go = "vista#id" ===== */
 const MENU=[
  {t:'Inicio',go:'inicio'},
- {t:'Fundamentos',go:'fundamentos',items:[{t:'Mentalidad y Gestión del Tiempo',go:'fundamentos#f1'},{t:'Detección de Problemas y Público Ideal',go:'fundamentos#f2'},{t:'Propuesta de Valor y Validación Sin Gastar',go:'fundamentos#f3'},{t:'Precios, Finanzas Básicas y Primeros Cobros',go:'fundamentos#f4'},{t:'Glosario emprendedor (20 términos)',go:'fundamentos#glosario'}]},
+ {t:'Fundamentos',go:'fundamentos',items:[{t:'¿Qué es emprender digitalmente?',go:'fundamentos#que'},{t:'Guía paso a paso (6 etapas)',go:'fundamentos#pasos'}]},
  {t:'Modelos de Negocio',go:'modelos',items:[
-  {t:'Contenido y Marca',go:'modelos#m-0',items:[{t:'Creación de Contenido',go:'modelos#m-0'},{t:'Marketing de Afiliados',go:'modelos#m-2'},{t:'UGC / Creador para Marcas',go:'modelos#m-3'}]},
-  {t:'Servicios y Agencia',go:'modelos#m-1',items:[{t:'Freelancing Especializado',go:'modelos#m-1'},{t:'Agencia de Automatización con IA',go:'modelos#m-6'}]},
-  {t:'Comercio Digital',go:'modelos#m-5',items:[{t:'E-commerce / Dropshipping',go:'modelos#m-8'},{t:'Print on Demand',go:'modelos#m-5'}]},
-  {t:'Productos Digitales y Tech',go:'modelos#m-4',items:[{t:'Infoproductos y Cursos',go:'modelos#m-4'},{t:'Micro-SaaS y Apps',go:'modelos#m-7'}]}]},
+  {t:'Contenido y Marca',go:'modelo#0',items:[{t:'Creación de Contenido',go:'modelo#0'},{t:'Marketing de Afiliados',go:'modelo#2'},{t:'UGC / Creador para Marcas',go:'modelo#3'}]},
+  {t:'Servicios y Agencia',go:'modelo#1',items:[{t:'Freelancing Especializado',go:'modelo#1'},{t:'Agencia de Automatización con IA',go:'modelo#6'}]},
+  {t:'Comercio Digital',go:'modelo#5',items:[{t:'E-commerce / Dropshipping',go:'modelo#8'},{t:'Print on Demand',go:'modelo#5'}]},
+  {t:'Productos Digitales y Tech',go:'modelo#4',items:[{t:'Infoproductos y Cursos',go:'modelo#4'},{t:'Micro-SaaS y Apps',go:'modelo#7'}]}]},
  {t:'Herramientas y Cursos',go:'herramientas',items:[
   {t:'Diseño y Edición',go:'herramientas#tc-0',items:[{t:'Canva',go:'herramientas#t-0'},{t:'Figma',go:'herramientas#t-1'},{t:'CapCut',go:'herramientas#t-2'}]},
   {t:'Código y Web',go:'herramientas#tc-1',items:[{t:'GitHub',go:'herramientas#t-3'},{t:'Vercel',go:'herramientas#t-4'},{t:'VS Code',go:'herramientas#t-5'}]},
   {t:'Productividad e IA',go:'herramientas#tc-2',items:[{t:'Notion',go:'herramientas#t-6'},{t:'ChatGPT / Claude',go:'herramientas#t-7'},{t:'Stripe',go:'herramientas#t-9'}]},
-  {t:'Academia Gratuita',go:'herramientas#cursos',items:[{t:'Cursos Certificados',go:'herramientas#cursos'}]}]},
+  {t:'Academia Gratuita',go:'herramientas#cursos',items:[{t:'Diseño y Marketing',go:'herramientas#cg-0'},{t:'Programación y Web',go:'herramientas#cg-1'},{t:'IA y Productividad',go:'herramientas#cg-2'},{t:'Negocios y Finanzas',go:'herramientas#cg-3'}]}]},
  {t:'Casos de Éxito',go:'casos',items:[
   {t:'Tecnología y Apps',go:'casos#c-2',items:[{t:"Nick D'Aloisio",go:'casos#c-2'}]},
   {t:'Moda y Marcas',go:'casos#c-0',items:[{t:'Ben Francis',go:'casos#c-0'},{t:'Moziah Bridges',go:'casos#c-5'}]},
   {t:'Alimentos y Bebidas',go:'casos#c-1',items:[{t:'Fraser Doherty',go:'casos#c-1'},{t:'Cory Nieves',go:'casos#c-3'},{t:'Mikaila Ulmer',go:'casos#c-4'}]}]},
  {t:'Comunidad y Noticias',go:'noticias',items:[{t:'Noticias de Startups y Tech',go:'noticias'},{t:'Foro de Experiencias y Consejos',go:'comunidad'}]},
+ {t:'Glosario',go:'glosario',foot:1},
  {t:'Test de Perfil (Quiz)',go:'quiz',cta:1}];
 
 /* ===== CONTENIDO INICIO / FUNDAMENTOS ===== */
-const STATS=[['Empieza donde estás, con lo que tienes','Un teléfono o una laptop bastan para dar tu primer paso.'],['Tu audiencia es tu activo','Cada persona que confía en ti vale más que cualquier anuncio.'],['Aprende gratis y aplica hoy','Hay cursos gratuitos con certificado: aprende un poco y úsalo ese mismo día.'],['Avanza a tu propio ritmo','Tú decides cuántas horas dedicarle; lo importante es no parar.']];
+const STATS=[['Empieza donde estás, con lo que tienes','Un teléfono o una laptop bastan para dar tu primer paso.','herramientas'],['Tu audiencia es tu activo','Cada persona que confía en ti vale más que cualquier anuncio.','modelos'],['Aprende gratis, aplica hoy','Hay cursos gratuitos con certificado: aprende un poco y úsalo ese mismo día.','herramientas#cursos'],['Avanza a tu propio ritmo','Tú decides cuántas horas dedicarle; lo importante es no parar.','fundamentos']];
 const VENT=[['Costos mínimos','Puedes empezar desde $0 USD o con inversión, usando herramientas gratuitas o escalando según tu presupuesto.'],['Horario flexible','Trabajas entre clases, sin pedir permiso a nadie.'],['Portafolio real','Construyes un portafolio con proyectos y clientes reales antes de graduarte.'],['Mercado global','Vendes a cualquier país y atraes tráfico de todo el mundo desde tu cuarto.']];
 const ROUTE=[['1. Elige un problema','Algo que tú o tus compañeros vivan.'],['2. Pruébalo','Habla con 10 personas.'],['3. Crea una primera versión','Una página o un servicio de prueba.'],['4. Consigue tu 1er cliente','Ofrécelo a tu círculo.'],['5. Mejora y repite','Mide, ajusta y crece.']];
 
@@ -69,13 +70,6 @@ const TOOLS=[[0,'Canva','Contenido, Print on Demand, Infoproductos','Diseño gr�
  [2,'Shopify','E-commerce, Print on Demand','Plataforma para crear tu tienda.','Prueba gratuita','Planes mensuales','https://www.shopify.com'],
  [2,'Google Analytics','Contenido, E-commerce','Mide el tráfico y conversiones.','Gratis','Versión 360 de pago','https://analytics.google.com']];
 
-const COURSES=[ // [nombre, descripción, enlace oficial, temario, nivel, duración aproximada]
- ['Google Actívate / Skillshop','Fundamentos de marketing digital y herramientas de Google, con certificado.','https://learndigital.withgoogle.com/activate',['Marca personal y presencia en línea','Marketing en redes y buscadores','Analítica web básica','Comercio electrónico'],'Principiante','Unas 40 h, a tu ritmo'],
- ['Santander Open Academy','Becas y cursos gratuitos de negocio, finanzas y habilidades digitales.','https://www.santanderopenacademy.com',['Emprendimiento e innovación','Finanzas personales','Habilidades digitales','Idiomas'],'Principiante a intermedio','Varía según el curso'],
- ['HubSpot Academy','Cursos con certificado sobre marketing, ventas y atención al cliente.','https://academy.hubspot.com',['Marketing de atracción (inbound)','Posicionamiento en buscadores (SEO)','Marketing por correo','Ventas'],'Principiante a intermedio','2 a 6 h por curso (aprox.)'],
- ['Coursera','Cursos de universidades y empresas; muchos se pueden auditar gratis (el certificado puede tener costo).','https://www.coursera.org',['Fundamentos de negocios','Marketing digital','Gestión de proyectos','Análisis de datos'],'Principiante a avanzado','Varía: 4 a 20 h por curso'],
- ['Platzi (cursos gratis)','Cursos introductorios en español de negocios, marketing y programación.','https://platzi.com/cursos/gratis/',['Marca personal','Introducción a la programación','Marketing digital','Diseño'],'Principiante','2 a 6 h por curso (aprox.)'],
- ['freeCodeCamp.org','Aprende a programar gratis con certificaciones y proyectos reales.','https://www.freecodecamp.org',['Diseño web adaptable','JavaScript','Bases de datos','Proyectos finales'],'Principiante','Unas 300 h por certificación (aprox.)']];
 
 /* ===== CASOS (6 emprendedores reales; datos verificados en Wikipedia, BBC, CBS, NBC, Entrepreneur, Inc., NPR, UPI) =====
    w = título de su página en Wikipedia (de ahí se toma la foto desde Wikimedia Commons);
@@ -115,6 +109,22 @@ const QUIZ=[ // [pregunta,[[opción, índice de modelo 0-8]]]
 const SEED=[{id:1,n:'Valeria M.',t:'Empecé con Canva y un perfil de Instagram; en dos meses conseguí mi primer cliente freelance. ¡Valida antes de invertir!',d:'2026-11-02',r:[{n:'Diego R.',t:'Gracias por compartir, ¿qué nicho elegiste?'}]},
  {id:2,n:'Carlos T.',t:'El quiz me recomendó Micro-SaaS y justo estaba aprendiendo JavaScript. Los cursos gratis de freeCodeCamp me ayudaron mucho.',d:'2026-11-08',r:[]},
  {id:3,n:'Ana L.',t:'Reseña de la página: clara y útil. Me gustaría ver más casos de emprendedoras latinoamericanas.',d:'2026-11-15',r:[]}];
+
+const COURSES=[ // [nombre, descripción, enlace oficial, temario, nivel, duración aprox., categoría]
+ ['Google Actívate','Curso gratuito de marketing digital de Google, con certificado.','https://learndigital.withgoogle.com/activate',['Presencia y marca en línea','Marketing en redes y buscadores','Analítica web básica','Comercio electrónico'],'Principiante','Unas 40 h, a tu ritmo',0],
+ ['Google Skillshop','Certificaciones gratuitas de Google sobre anuncios y análisis de datos.','https://skillshop.withgoogle.com',['Fundamentos de Google Ads','Medición con Google Analytics','Campañas y presupuesto','Examen de certificación'],'Principiante a intermedio','Varía: algunas horas por certificación',0],
+ ['HubSpot Academy: marketing en redes sociales','Cursos gratuitos con certificado sobre contenido y redes sociales.','https://academy.hubspot.com',['Estrategia de redes sociales','Creación de contenido','Calendario de publicaciones','Medir resultados'],'Principiante','2 a 6 h por curso (aprox.)',0],
+ ['Canva Design School','Lecciones gratuitas para aprender diseño gráfico y marca.','https://www.canva.com/designschool/',['Principios de diseño','Color y tipografía','Diseño para redes sociales','Presentaciones y logos'],'Principiante','Lecciones cortas, a tu ritmo',0],
+ ['freeCodeCamp','Aprende a programar gratis con certificaciones y proyectos reales.','https://www.freecodecamp.org/learn',['Diseño web adaptable (HTML y CSS)','JavaScript','Bases de datos','Proyectos finales'],'Principiante','Unas 300 h por certificación (aprox.)',1],
+ ['Microsoft Learn: rutas de programación y web','Rutas gratuitas de aprendizaje de Microsoft con ejercicios prácticos.','https://learn.microsoft.com/es-es/training/',['Fundamentos de programación','Desarrollo web','Python y datos','Insignias de logros'],'Principiante a intermedio','Varía según la ruta',1],
+ ['CS50 de Harvard: introducción a la programación','Curso universitario gratuito de ciencias de la computación.','https://cs50.harvard.edu/x/',['Cómo piensa una computadora','Programación en C y Python','Estructuras de datos','Desarrollo web y proyecto final'],'Principiante con ganas de retos','Unas 10 semanas, a tu ritmo',1],
+ ['Elements of AI (Elementos de la IA)','Curso gratuito de la Universidad de Helsinki, disponible en español.','https://www.elementsofai.com/',['Qué es la inteligencia artificial','Resolución de problemas con IA','Aprendizaje automático','Redes neuronales y su impacto'],'Principiante, sin programar','6 capítulos, a tu ritmo',2],
+ ['DataCamp: Comprender la inteligencia artificial','Curso gratuito y básico sobre conceptos de IA, con videos.','https://www.datacamp.com/es/courses/understanding-artificial-intelligence',['Qué es la IA','Aprendizaje automático y aprendizaje profundo','IA generativa','Usos en el día a día'],'Básico','Unas 2 h',2],
+ ['Microsoft Learn: productividad con Copilot','Itinerario gratuito para redactar, analizar y presentar con IA en Office.','https://learn.microsoft.com/es-es/training/',['Redactar con IA','Analizar información','Crear presentaciones','Buenas prácticas de uso'],'Principiante','Unas 4 h 20 (aprox.)',2],
+ ['Santander Open Academy','Cursos y becas gratuitas de negocio y finanzas para emprendedores. Requisito: tener 18 años o más.','https://www.santanderopenacademy.com',['Finanzas para emprendedores','Cómo hacer sostenible tu emprendimiento','Marketing digital','Habilidades digitales'],'Principiante a intermedio','Varía según el curso',3],
+ ['Khan Academy: finanzas personales','Curso gratuito para aprender a manejar presupuesto, ahorro y deudas.','https://es.khanacademy.org',['Presupuesto y ahorro','Deudas e intereses','Impuestos','Primeras decisiones de dinero'],'Principiante','A tu ritmo, por lecciones',3],
+ ['Coursera','Cursos de universidades y empresas. Algunos ofrecen contenido gratis o ayuda económica; revisa las condiciones de cada curso antes de inscribirte.','https://www.coursera.org',['Fundamentos de negocios','Finanzas básicas','Emprendimiento','Marketing digital'],'Principiante a avanzado','Varía: 4 a 20 h por curso (aprox.)',3],
+ ['HubSpot Academy: ventas','Cursos gratuitos con certificado sobre cómo vender y atender clientes.','https://academy.hubspot.com',['Cómo conversar con un cliente','Manejar objeciones','Seguimiento de clientes','Cerrar una venta'],'Principiante a intermedio','2 a 6 h por curso (aprox.)',3]];
 
 /* ===== ICONOS (Lucide por CDN), IMÁGENES Y FALLBACK ===== */
 /* ===== ICONOS SVG INLINE (sin CDN): el marcador <i data-lucide="nombre"> se reemplaza por un SVG local ===== */
@@ -162,7 +172,7 @@ const IC={bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h
  trending:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4.5a3.5 3.5 0 0 1 0 7M22 21c0-3-2-5-4-5.8"/>',
  refresh:'<path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12A9 9 0 0 1 18.5 5.8L21 8M21 3v5h-5M3 21v-5h5"/>',
- plus:'<path d="M12 5v14M5 12h14"/>',activity:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'};
+ plus:'<path d="M12 5v14M5 12h14"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',sliders:'<path d="M4 6h9M19 6h1M4 12h1M11 12h9M4 18h11M21 18h-1"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',activity:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'};
 const ICA={lightbulb:'bulb',brain:'bulb','list-checks':'list','flask-conical':'flask','book-open':'book','share-2':'share','pen-tool':'pen','shopping-cart':'cart','shopping-bag':'cart',store:'cart',
  clapperboard:'video',laptop:'monitor','notebook-pen':'note','message-circle':'message','message-square':'message','credit-card':'card','graduation-cap':'grad','git-branch':'git',smartphone:'phone',
  'cup-soda':'cup',newspaper:'news',calculator:'calc','trending-up':'trending','refresh-cw':'refresh'};
@@ -171,11 +181,13 @@ const refreshIcons=(root=document)=>{root.querySelectorAll('i[data-lucide]').for
  el.outerHTML=`<svg class="lucide" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`})};
 
 // Fallback SVG si una imagen no carga (sin red o URL caída)
-const FB='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#0a0f1c"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><g fill="none" stroke-width="8" stroke-linecap="round"><circle cx="400" cy="225" r="80" stroke="#2563eb"/><path d="M365 250l28-34 22 22 34-50" stroke="#f59e0b"/></g></svg>');
+const FB='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12306b"/><stop offset="1" stop-color="#0B0F19"/></linearGradient><pattern id="p" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#06b6d4" opacity=".25"/></pattern></defs><rect width="800" height="450" fill="url(#g)"/><rect width="800" height="450" fill="url(#p)"/></svg>');
 const P=id=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=80`;
-const IMG=(src,cls='',alt='')=>`<img class="${cls}" src="${esc(/^https?:/.test(src)?src:P(src))}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=FB">`;
+// IMG acepta varias candidatas separadas por | : si una falla, prueba la siguiente y al final usa el respaldo
+const IMG=(src,cls='',alt='')=>{const [f,...r]=String(src).split('|');return `<img class="${cls}" src="${esc(/^https?:/.test(f)?f:P(f))}" data-c="${esc(r.join('|'))}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" onerror="imgNext(this)">`};
+function imgNext(el){const r=(el.dataset.c||'').split('|').filter(Boolean);if(r.length){el.dataset.c=r.slice(1).join('|');el.src=/^https?:/.test(r[0])?r[0]:P(r[0])}else{el.onerror=null;el.src=FB}}
 // Icono + descripción de cada opción de los menús ("icono|descripción")
-const MI={'Mentalidad y Gestión del Tiempo':'clock|Clases, tareas y proyecto','Detección de Problemas y Público Ideal':'search|Observa y elige a quién ayudar','Propuesta de Valor y Validación Sin Gastar':'target|Prueba tu idea sin invertir','Precios, Finanzas Básicas y Primeros Cobros':'wallet|Costos, precios y cobros','Glosario emprendedor (20 términos)':'book-open|Vocabulario clave',
+const MI={'¿Qué es emprender digitalmente?':'lightbulb|Mentalidad y conceptos base','Guía paso a paso (6 etapas)':'list-checks|De la idea al crecimiento','Glosario emprendedor':'book-open|Vocabulario clave','Diseño y Marketing':'palette|Cursos de diseño y marketing','Programación y Web':'code|Cursos para programar','IA y Productividad':'sparkles|Cursos de IA','Negocios y Finanzas':'briefcase|Cursos de negocios y dinero',
  'Contenido y Marca':'megaphone|Audiencia y marca personal','Creación de Contenido':'video|Videos, podcasts y posts','Marketing de Afiliados':'share-2|Comisiones por recomendar','UGC / Creador para Marcas':'camera|Videos auténticos para marcas',
  'Servicios y Agencia':'briefcase|Vende tu habilidad','Freelancing Especializado':'pen-tool|Proyectos por nicho','Agencia de Automatización con IA':'bot|Ahorra horas con IA',
  'Comercio Digital':'store|Vende productos online','E-commerce / Dropshipping':'shopping-cart|Tienda sin inventario','Print on Demand':'shirt|Marca de ropa sin stock',
@@ -183,7 +195,7 @@ const MI={'Mentalidad y Gestión del Tiempo':'clock|Clases, tareas y proyecto','
  'Diseño y Edición':'palette|Crea piezas visuales','Canva':'image|Diseño con plantillas','Figma':'pen-tool|Interfaces colaborativas','CapCut':'clapperboard|Edición de video',
  'Código y Web':'code|Programa y publica','GitHub':'git-branch|Código y portafolio','Vercel':'rocket|Publica tu web gratis','VS Code':'monitor|Editor de código',
  'Productividad e IA':'sparkles|Organiza y automatiza','Notion':'notebook-pen|Notas y proyectos','ChatGPT / Claude':'brain|Asistentes de IA','Stripe':'credit-card|Cobra en línea',
- 'Academia Gratuita':'graduation-cap|Aprende con certificado','Cursos Certificados':'award|Google, HubSpot y más','Clases en Video':'play|Cursos completos',
+ 'Academia Gratuita':'graduation-cap|Aprende con certificado','Clases en Video':'play|Cursos completos',
  'Tecnología y Apps':'cpu|Código y producto',"Nick D'Aloisio":'smartphone|Summly a los 15 años','Moda y Marcas':'shirt|Ropa y accesorios','Ben Francis':'dumbbell|Gymshark','Moziah Bridges':'shopping-bag|Mo\'s Bows',
  'Alimentos y Bebidas':'cookie|Negocios de comida','Fraser Doherty':'apple|SuperJam a los 14','Cory Nieves':'cookie|Mr. Cory\'s Cookies','Mikaila Ulmer':'cup-soda|Me & the Bees',
  'Noticias de Startups y Tech':'newspaper|Titulares del sector','Foro de Experiencias y Consejos':'message-square|Comparte y pregunta'};
@@ -195,10 +207,10 @@ const li=(m,foot)=>{const [ic,d]=(MI[m.t]||'').split('|');
  const a=`<a href="#" data-go="${m.go||''}">${inner}</a>`;
  if(foot||!m.items)return `<li>${a}</li>`;
  return `<li>${a}<ul>${m.items.map(x=>li(x)).join('')}</ul></li>`};
-$('#menu').innerHTML=MENU.filter(m=>!m.cta).map(m=>li(m)).join(''); // el Quiz va como botón a la derecha
+$('#menu').innerHTML=MENU.filter(m=>!m.cta&&!m.foot).map(m=>li(m)).join(''); // el Quiz va como botón a la derecha
 $('#foot-nav').innerHTML=MENU.map(m=>`<a data-go="${m.go}">${m.t}</a>`).join('');
 
-function go(path){const [v,id]=path.split('#');
+function go(path){const [v,id]=path.split('#');if(v==='modelo')renderModelo(+id);
  document.querySelectorAll('.view').forEach(s=>s.classList.remove('on'));$('#v-'+v).classList.add('on');
  $('#panel').classList.remove('show');$('#sug').style.display='none';closeModal();closePop();refreshIcons();if(v==='noticias')loadNews();
  const el=id&&document.getElementById(id);
@@ -211,10 +223,10 @@ $('#burger').onclick=()=>$('#panel').classList.toggle('show');
 
 /* ===== BUSCADOR ===== */
 const INDEX=[...MENU.map(m=>({l:m.t,go:m.go,k:m.t})),
- ...MODELS.map((m,i)=>({l:m.n,go:'modelos#m-'+i,k:m.n+' '+m.tools,s:'Modelo'})),
+ ...MODELS.map((m,i)=>({l:m.n,go:'modelo#'+i,k:m.n+' '+m.tools,s:'Modelo'})),
  ...TOOLS.map((t,i)=>({l:t[1],go:'herramientas#t-'+i,k:t[1]+' '+t[3],s:'Herramienta'})),
  ...COURSES.map((c,i)=>({l:c[0],go:'herramientas#cu-'+i,k:c[0]+' '+c[1],s:'Curso'})),
- ...GLOSS.map((g,i)=>({l:g[0],go:'fundamentos#g-'+i,k:g[0]+' '+g[1],s:'Glosario'})),
+ ...GLOSS.map((g,i)=>({l:g[0],go:'glosario#g-'+i,k:g[0]+' '+g[1],s:'Glosario'})),
  ...CASES.map((c,i)=>({l:c.n+' · '+c.p,go:'casos#c-'+i,k:c.n+' '+c.p,s:'Caso'}))];
 $('#q').oninput=e=>{const v=norm(e.target.value.trim()),ul=$('#sug');if(!v){ul.style.display='none';return}
  const r=INDEX.filter(x=>norm(x.l).includes(v)||norm(x.k).split(/\s+/).some(w=>w.startsWith(v))).slice(0,8);
@@ -235,31 +247,43 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-vid]');if(
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 
 /* ===== RENDER ===== */
-$('#stats').innerHTML=STATS.map((s,i)=>`<div class="card pillar"><span class="ib"><i data-lucide="${STATI[i]}"></i></span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+$('#stats').innerHTML=STATS.map((s,i)=>`<button class="pbtn" data-go="${s[2]}"><span class="ib"><i data-lucide="${STATI[i]}"></i></span><h3>${s[0]}</h3><p>${s[1]}</p><span class="go">Ir ahora →</span></button>`).join('');
 const VI=['wallet','clock','briefcase','globe'];
 $('#ventajas').innerHTML=VENT.map((v,i)=>`<div class="card pillar"><span class="ib"><i data-lucide="${VI[i]}"></i></span><h3>${v[0]}</h3><p>${v[1]}</p></div>`).join('');
 $('#route').innerHTML=ROUTE.map(r=>`<div><b>${r[0]}</b>${r[1]}</div>`).join('');
 
-/* ===== FUNDAMENTOS: 4 pilares ===== */
-const FUND=[
- {ic:'clock',t:'Mentalidad y Gestión del Tiempo',img:'photo-1434030216411-0b793f4b4173',
-  intro:'Emprender mientras estudias no significa dormir menos, sino decidir mejor en qué inviertes tus horas. La clave es tratar tu proyecto como una materia más: con horario fijo y metas pequeñas.',
-  pts:['Bloquea de 3 a 5 horas por semana en tu agenda, igual que una clase. Es mejor media hora diaria que un maratón el domingo.','Usa la regla de las tres prioridades: cada semana elige solo tres tareas del proyecto y termínalas antes de añadir otras.','Separa lo urgente de la escuela de lo que hace avanzar tu proyecto. En época de exámenes baja el ritmo a un mínimo (15 minutos al día) en lugar de abandonar.','Mide avances, no horas: “publiqué 2 videos” o “hablé con 3 clientes” valen más que “trabajé 4 horas”.','Protege tu descanso: dormir, comer bien y moverte sostienen tu constancia más que cualquier aplicación.'],
-  ej:'Abre tu calendario y bloquea tres espacios de 45 minutos esta semana con un nombre claro, por ejemplo “Hablar con 3 posibles clientes”.'},
- {ic:'search',t:'Detección de Problemas y Público Ideal',img:'photo-1521791136064-7986c2920216',
-  intro:'Los mejores negocios nacen de un problema que alguien vive una y otra vez. Antes de pensar en qué vender, aprende a observar lo que molesta, cuesta tiempo o cuesta dinero a otras personas.',
-  pts:['Haz una lista de 10 molestias que viviste esta semana en la escuela, el trabajo o tu familia. Cada una puede ser una oportunidad.','Escucha frases como “siempre me pasa”, “no encuentro quién lo haga” o “es carísimo”: señalan problemas reales.','Describe a una persona concreta: edad, qué hace, qué le frustra y dónde pasa su tiempo en internet. Por ejemplo, “estudiantes de primer año que no saben organizar su tiempo”.','Lee comentarios en redes, foros y reseñas de productos parecidos: ahí la gente dice abiertamente lo que le falta.','Elige un nicho pequeño en el que puedas ser la mejor opción. Es más fácil destacar en un grupo reducido que en uno enorme.'],
-  ej:'Completa esta frase: “Ayudo a [persona concreta] a resolver [problema] porque [lo he vivido o lo conozco bien]”.'},
- {ic:'target',t:'Propuesta de Valor y Validación Sin Gastar',img:'photo-1531403009284-440f080d1e12',
-  intro:'Tu propuesta de valor explica en una frase qué problema resuelves, para quién y por qué eres buena opción. Después comprueba que a alguien le interesa, antes de gastar un solo peso.',
-  pts:['Usa esta fórmula: “Ayudo a [público] a lograr [resultado] sin [obstáculo]”. Si no cabe en una frase, todavía no está clara.','Habla con 10 personas de tu público y pregunta cómo resuelven hoy el problema. No preguntes si les gusta tu idea; pregunta qué han intentado.','Crea una primera versión sin código ni inversión: una página gratuita en Canva o Notion con un formulario de lista de espera.','Haz una prueba manual: ofrece el servicio a 3 personas y hazlo tú mismo para aprender qué necesitan de verdad.','Busca una señal real de interés: que se apunten, reserven o paguen una preventa. Un “me gusta” no cuenta; un pago pequeño sí.','Decide con datos: si al menos 3 de cada 10 interesados avanzan, mejora y sigue; si no, ajusta tu propuesta antes de invertir.'],
-  ej:'Escribe tu propuesta de valor y envíala por mensaje a 5 personas de tu público pidiéndoles una opinión sincera.'},
- {ic:'wallet',t:'Precios, Finanzas Básicas y Primeros Cobros',img:'photo-1554224155-6726b3ff858f',
-  intro:'Un buen proyecto también necesita números sanos. Aprender desde joven a calcular costos, poner precios justos y organizar tu dinero te evita perder ganancias y te da confianza para cobrar.',
-  pts:['Calcula tus costos: anota lo que gastas al mes (herramientas, internet, materiales). Si usas herramientas gratuitas, tu principal costo es tu tiempo.','Fija el precio con una fórmula simple: costo + ganancia deseada. Compáralo con alternativas del mercado y no te regales solo por ser joven.','Calcula tu margen: (precio − costo) ÷ precio. Si vendes a $20 algo que te cuesta $8, tu margen es del 60%.','Cobra desde el primer cliente con métodos formales (transferencia, PayPal o Stripe) y guarda comprobantes.','Separa tu dinero: una cuenta o sobre para el proyecto y otra personal. Una regla sugerida es 50% reinvertir, 30% ahorrar y 20% disfrutar.','Lleva un registro sencillo en una hoja de cálculo (fecha, cliente, monto y gastos) y consulta las reglas fiscales de tu país cuando ya cobres de forma regular.'],
-  ej:'Abre una hoja de cálculo con cuatro columnas (fecha, concepto, ingreso, gasto) y calcula el margen de tu primera oferta.'}];
-$('#pilares').innerHTML=FUND.map((f,i)=>{const body=`<div class="card"><span class="tag">Pilar ${i+1} de 4</span><p class="lead">${f.intro}</p><ul class="chk">${f.pts.map(p=>`<li>${p}</li>`).join('')}</ul><p class="ej"><b>Ejercicio de hoy:</b> ${f.ej}</p></div>`,im=IMG(f.img,'',f.t);
- return `<h2 id="f${i+1}"><span class="ib"><i data-lucide="${f.ic}"></i></span>${f.t}</h2><div class="split ${i%2?'rev':''}">${i%2?im+body:body+im}</div>`}).join('');
+/* ===== FUNDAMENTOS: ¿Qué es? + Guía paso a paso (6 etapas) para jóvenes de 13 a 21 años ===== */
+const MENTAL=`<p class="lead"><b>Mentalidad emprendedora.</b> Emprender no es tener una idea genial: es resolver problemas de forma repetida. Quien emprende acepta que se equivocará, trata cada error como un dato y toma decisiones con evidencia, no con miedo. Tres hábitos la definen: <b>curiosidad</b> (aprender lo que necesitas cuando lo necesitas), <b>acción pequeña y diaria</b> (publicar, escribir a un cliente, mejorar un detalle) y <b>resiliencia</b> (los primeros meses casi nunca dan resultados visibles).</p>
+<p class="lead"><b>Qué es el emprendimiento digital.</b> Es crear un negocio que opera total o parcialmente en internet: vendes contenido, servicios, productos o software, y tu clientela puede estar en cualquier lugar. Sus costos fijos son bajos, se puede probar rápido y los resultados se miden con datos. Por eso es ideal para estudiantes: el riesgo es bajo y el aprendizaje es enorme, incluso si el primer proyecto no funciona.</p>`;
+
+const STEPS6=[
+ {ic:'search',t:'Detectar un problema real',q:'Todo negocio empieza con algo que a alguien le falta o le molesta. Para detectarlo no necesitas inventar nada: solo observar con atención lo que pasa a tu alrededor, en tu escuela, tu casa o tu barrio.',
+  ex:'Tus compañeros siempre piden apuntes la noche antes del examen y nadie los tiene ordenados. Ahí hay un problema (apuntes desordenados) y una posible idea (resúmenes claros y bonitos).',
+  tips:['Anota cada queja que escuches durante una semana: “no entiendo”, “no encuentro”, “es muy caro”.','Fíjate en las que se repiten: si muchas personas lo viven, hay oportunidad.','Pregunta a 5 personas cercanas cómo lo resuelven hoy y cuánto les molesta.'],
+  hoy:'Escribe una lista de 10 problemas que viste esta semana y marca el que más te interese resolver.'},
+ {ic:'flask',t:'Crear tu primera versión de prueba',q:'Antes de hacer algo grande, prueba tu idea en pequeño. La primera versión de prueba es lo más sencillo que alguien puede usar o comprar: la haces en pocos días y casi sin gastar. Si a la gente le interesa, entonces sí invierte más tiempo.',
+  ex:'En lugar de abrir una tienda en línea completa, publicas una foto de tu producto en Instagram con un formulario gratis de pedidos. Si 3 personas piden, tu idea tiene futuro. Con tus resúmenes de estudio, ofrece una prueba gratis a 5 compañeros.',
+  tips:['Hazla con herramientas gratuitas: Canva para diseñar y Google Forms para recibir pedidos.','Ponle una fecha límite de 3 a 7 días para no quedarte en “la voy a mejorar”.','Mide una sola cosa: cuántas personas responden, se apuntan o piden.'],
+  hoy:'Crea una publicación o página sencilla y mide cuántas personas responden en 3 días.'},
+ {ic:'palette',t:'Identidad de tu proyecto',q:'La identidad es cómo se ve y cómo suena tu proyecto: su nombre, sus colores y su estilo. Cuando todo se ve cuidado y parecido, las personas confían más y te recuerdan mejor, aunque apenas estés empezando.',
+  ex:'Un canal de recetas baratas para estudiantes: nombre corto y fácil de escribir (“Cocina de Mochila”), dos colores siempre iguales y portadas con el mismo estilo. Quien lo vea en TikTok lo reconoce en YouTube.',
+  tips:['Elige un nombre corto, fácil de decir y de escribir, y comprueba que no lo use otra persona.','Usa 2 o 3 colores y una sola tipografía en todo.','Usa la misma foto de perfil y el mismo estilo de portada en todas tus redes.'],
+  hoy:'Escribe 3 posibles nombres, pregunta a 5 personas cuál recuerdan mejor y crea tu logo sencillo en Canva.'},
+ {ic:'megaphone',t:'Canales de difusión',q:'No necesitas estar en todas las redes. Elige 1 o 2 donde está tu público y publica con constancia. Es mejor una presencia pequeña pero regular que mucho una semana y nada el resto del mes.',
+  ex:'Si ayudas a estudiantes con consejos rápidos, TikTok o Instagram Reels funcionan bien. Si explicas tutoriales largos, YouTube es mejor. Un mismo video corto lo puedes subir a las dos redes.',
+  tips:['Observa dónde pasa tiempo tu público y empieza por ahí.','Crea un calendario sencillo: 3 publicaciones por semana durante 90 días.','Reutiliza tu contenido: un video largo se corta en 3 videos pequeños.'],
+  hoy:'Elige tus 2 redes y programa tus próximas 6 publicaciones.'},
+ {ic:'wallet',t:'Primeros cobros',q:'Cobrar es la mejor prueba de que tu idea vale. Para fijar un precio justo suma lo que te cuesta producirlo (materiales, herramientas y tu tiempo) más lo que quieres ganar, y compáralo con lo que cobran otros. Después, facilita que te paguen.',
+  ex:'Cada paquete de resúmenes te cuesta $2 de impresión y una hora de trabajo. Si lo vendes en $6, te quedan $4 de ganancia. Cobras por transferencia o con una plataforma de pagos y guardas el comprobante.',
+  tips:['Empieza con un precio de lanzamiento y súbelo cuando tengas reseñas.','Ofrece una forma de pago sencilla (transferencia, PayPal o similar) y guarda tus comprobantes.','Si eres menor de edad, pide ayuda a una persona adulta para abrir cuentas y revisa las reglas de tu país.'],
+  hoy:'Escribe tu precio y cómo vas a cobrar, y ofrécelo a 3 personas conocidas.'},
+ {ic:'trending',t:'Crecer paso a paso',q:'Tus primeros clientes son tu mejor guía. Pregúntales qué les gustó y qué cambiarían, y usa sus respuestas para mejorar. Cuando algo funciona, repítelo y reinvierte una parte de lo que ganas.',
+  ex:'Si varios dicen que tus resúmenes son muy largos, haces versiones de una sola página. Si te recomiendan, pides que te presenten con otros compañeros y así consigues más clientes sin gastar en anuncios.',
+  tips:['Envía una encuesta de 3 preguntas: qué les gustó, qué mejorarían y si te recomendarían.','Mide cuántos compran otra vez y cuántos te recomiendan.','Cambia una sola cosa a la vez para saber qué mejoró los resultados.'],
+  hoy:'Manda esa encuesta a tus primeros clientes y cambia una cosa esta semana.'}];
+$('#mentalidad').innerHTML=MENTAL;
+$('#steps').innerHTML=STEPS6.map((s,i)=>`<div class="card step" id="e${i+1}"><div class="nrow"><span class="ib"><i data-lucide="${s.ic}"></i></span><span class="n">0${i+1}</span></div><span class="tag">Etapa ${i+1} de 6</span><h3>${s.t}</h3><p>${s.q}</p>
+ <div class="ejbox"><b>Ejemplo cotidiano</b><p>${s.ex}</p></div><ul class="chk">${s.tips.map(x=>`<li>${x}</li>`).join('')}</ul><p class="ej"><b>Hazlo hoy:</b> ${s.hoy}</p></div>`).join('');
 
 /* ===== SIMULADOR: 4 variables -> abre la ficha de 1 modelo ===== */
 // Por modelo: [horas mínimas, presupuesto mínimo, nivel, afinidad por área (contenido, diseño, programación, ventas)]
@@ -267,9 +291,8 @@ const MS=[[0,0,0,[3,1,0,0]],[0,0,1,[0,2,2,1]],[0,0,0,[2,0,0,3]],[0,0,0,[3,2,0,1]
 const AREAS=['crear contenido y redes','diseño y creatividad','programación y tecnología','ventas y comercio'],HT=['menos de 5 h','5 a 10 h','más de 10 h'],BT=['$0 USD','$10 a $50 USD','más de $50 USD'];
 $('#s-go').onclick=()=>{const h=+$('#s-h').value,b=+$('#s-b').value,l=+$('#s-l').value,a=+$('#s-a').value;let best=0,bs=-99;
  MS.forEach((m,i)=>{let sc=m[3][a]*3-Math.max(0,m[0]-h)*4-Math.max(0,m[1]-b)*5-Math.max(0,m[2]-l)*3+(m[2]===l?1:0);if(sc>bs){bs=sc;best=i}});
- go('modelos#m-'+best);
- document.querySelectorAll('.why').forEach(x=>x.remove());
- $('#m-'+best+' .banner').insertAdjacentHTML('afterend',`<div class="why"><i data-lucide="sparkles"></i><span><b>Tu modelo ideal.</b> Encaja con tu interés en ${AREAS[a]}, tus ${HT[h]} semanales y tu presupuesto de ${BT[b]}.</span></div>`);refreshIcons()};
+ pendingWhy=`<b>Tu modelo ideal.</b> Encaja con tu interés en ${AREAS[a]}, tus ${HT[h]} semanales y tu presupuesto de ${BT[b]}.`;
+ go('modelo#'+best)};
 
 /* ===== GLOSARIO FLOTANTE: términos subrayados con definición y ejemplo ===== */
 const TERMS={nicho:{re:'nichos?',t:'Nicho',d:'Grupo pequeño de personas con una necesidad o gusto muy específico.',e:'Ejemplo: en vez de “ropa deportiva”, vender ropa para corredores de montaña.'},
@@ -295,7 +318,7 @@ function decorate(root){const skip='a,button,h1,h2,h3,h4,summary,input,textarea,
   if(last){frag.append(txt.slice(last));n.replaceWith(frag)}})}
 const pop=document.createElement('div');pop.id='pop';pop.className='pop';document.body.appendChild(pop);
 function closePop(){pop.style.display='none'}
-function openPop(t){const k=TERMS[t.dataset.term];pop.innerHTML=`<button class="x" aria-label="Cerrar">×</button><b>${k.t}</b><p>${k.d}</p><p class="ej">${k.e}</p>`;pop.style.display='block';
+function openPop(t){const k=TERMS[t.dataset.term];pop.innerHTML=`<button class="x" aria-label="Cerrar">×</button><b>${k.t}</b><p>${k.d}</p><p class="ej">${k.e}</p><a href="#" class="plink" data-go="glosario">Abrir el glosario completo →</a>`;pop.style.display='block';
  const r=t.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;let top=r.bottom+8;if(top+h>innerHeight&&r.top>h+8)top=r.top-h-8;
  pop.style.top=(top+scrollY)+'px';pop.style.left=(Math.min(Math.max(8,r.left),innerWidth-w-8)+scrollX)+'px'}
 document.addEventListener('click',e=>{const t=e.target.closest('.termino-glosario');if(t){e.preventDefault();openPop(t);return}
@@ -318,42 +341,125 @@ const MICON=['video','briefcase','share-2','camera','book-open','shirt','bot','c
 const MSC=[[1,3,4],[1,3,3],[1,2,3],[1,2,2],[2,3,4],[2,3,3],[2,3,4],[3,5,5],[4,4,4]]; // [inversión, esfuerzo, escalabilidad] de 1 a 5
 const pips=(n,c='')=>`<div class="pips ${c}">${[1,2,3,4,5].map(x=>`<i class="${x<=n?'on':''}"></i>`).join('')}</div>`;
 const rate=(l,n,c)=>`<div><div class="rate"><span>${l}</span><span>${n}/5</span></div>${pips(n,c)}</div>`;
-$('#models').innerHTML=MODELS.map((m,i)=>{const k='m'+i,s=MSC[i];VMETA[k]={t:m.n,q:m.q,tem:m.tem,txt:m.que};
+/* ===== MODELOS: lista resumida + FICHA INDIVIDUAL con estructura homogénea (6 bloques) ===== */
+const SHORT=['Contenido','Freelancing','Afiliados','UGC','Infoproductos','Print on Demand','Agencia IA','Micro-SaaS','E-commerce'];
+// Herramientas gratuitas reutilizables: clave -> [nombre, enlace oficial, para qué sirve]
+const TL={canva:['Canva','https://www.canva.com','Diseña portadas, logos y publicaciones'],capcut:['CapCut','https://www.capcut.com','Edita videos desde el celular o la computadora'],yts:['YouTube Studio','https://studio.youtube.com','Mide qué videos funcionan mejor'],trends:['Google Trends','https://trends.google.com','Descubre qué temas busca la gente'],
+ figma:['Figma','https://www.figma.com','Diseña pantallas y gráficos (plan gratuito)'],behance:['Behance','https://www.behance.net','Publica tu portafolio gratis'],upwork:['Upwork','https://www.upwork.com','Encuentra clientes (cobra comisión por trabajo)'],notion:['Notion','https://www.notion.so','Organiza ideas, calendario y plantillas'],
+ linktree:['Linktree','https://linktr.ee','Reúne tus enlaces en un solo lugar'],hotmart:['Hotmart','https://hotmart.com','Programas de afiliados en español'],drive:['Google Drive','https://drive.google.com','Guarda y comparte tu portafolio'],pexels:['Pexels','https://www.pexels.com','Fotos y clips gratuitos para tus videos'],
+ gumroad:['Gumroad','https://gumroad.com','Vende archivos digitales (comisión por venta)'],forms:['Google Forms','https://www.google.com/forms/about/','Recibe pedidos y opiniones gratis'],printful:['Printful','https://www.printful.com','Imprime y envía tus diseños (pagas solo al vender)'],printify:['Printify','https://printify.com','Alternativa para comparar costos de impresión'],
+ chatgpt:['ChatGPT','https://chatgpt.com','Asistente de IA para textos e ideas (plan gratuito)'],claude:['Claude','https://claude.ai','Asistente de IA para escribir y analizar (plan gratuito)'],zapier:['Zapier','https://zapier.com','Automatiza tareas entre apps (plan gratuito limitado)'],make:['Make','https://www.make.com','Conecta apps sin programar (plan gratuito)'],
+ vscode:['VS Code','https://code.visualstudio.com','Editor de código gratuito'],github:['GitHub','https://github.com','Guarda tu código y muéstralo como portafolio'],vercel:['Vercel','https://vercel.com','Publica tu web (plan gratuito)'],fcc:['freeCodeCamp','https://www.freecodecamp.org','Aprende a programar gratis'],
+ ga:['Google Analytics','https://analytics.google.com','Mide las visitas a tu tienda o página'],shopify:['Shopify','https://www.shopify.com','Crea tu tienda (prueba gratuita limitada)'],stripe:['Stripe','https://stripe.com','Cobros en línea (comisión por venta)']};
+// Contenido por modelo: q=¿qué es?, h=habilidades, p=4 pasos, t=tipos [nombre, ejemplo], v=ventajas, c=desventajas, f=herramientas
+const MD=[
+ {q:'Es compartir de forma constante videos, fotos o textos sobre un tema que te gusta para que otras personas te sigan y confíen en ti. Esa confianza, tu audiencia, se convierte después en ingresos: patrocinios, productos propios o recomendaciones.',
+  h:['Constancia al publicar','Contar historias de forma simple','Edición básica de video o imagen'],
+  p:['Elige un tema que domines o quieras aprender en público, por ejemplo tips de estudio, videojuegos o cocina barata.','Define tu estilo: nombre, colores y formato (videos cortos, fotos o podcast).','Publica 3 veces por semana durante 90 días y revisa qué contenido funciona mejor.','Cuando tengas seguidores fieles, ofrece algo: un producto, una asesoría o un patrocinio.'],
+  t:[['Creador de videos cortos','TikTok, Reels o YouTube Shorts con consejos rápidos.'],['Canal o blog de nicho','Videos largos o artículos sobre un tema específico.'],['Podcast o comunidad','Audios o grupos de WhatsApp o Discord alrededor de una afición.']],
+  v:['Puedes empezar hoy con tu celular','Construyes una marca personal que te abre puertas','Los ingresos pueden crecer mucho con el tiempo'],c:['Los resultados tardan meses en llegar','Exige constancia aunque no veas números','Hay mucha competencia y presión por las vistas'],f:['capcut','canva','yts','trends']},
+ {q:'Es ofrecer una habilidad que ya tienes, como diseño, edición de video, redacción, traducción o programación, a personas o negocios que pagan por proyecto. Trabajas por tu cuenta: tú decides tu horario y tus clientes.',
+  h:['Una habilidad concreta y práctica','Comunicación clara con clientes','Organización de entregas y tiempos'],
+  p:['Elige una especialidad concreta, por ejemplo editar videos para creadores.','Prepara 3 trabajos de muestra para tu portafolio; puedes inventarlos.','Ofrece tus servicios en plataformas y a negocios cercanos con un mensaje corto y claro.','Entrega a tiempo, pide una reseña y sube tus precios poco a poco.'],
+  t:[['Diseño y edición','Logotipos, portadas y videos para negocios locales.'],['Escritura y traducción','Textos para páginas, publicaciones o subtítulos.'],['Programación y páginas web','Sitios sencillos o ajustes para pequeños negocios.']],
+  v:['Puedes ganar tus primeros pesos en semanas','Aprendes con clientes reales','Empiezas con $0 de inversión'],c:['Solo ganas mientras trabajas','Los primeros clientes cuestan','Hay que aprender a poner límites y precios'],f:['canva','figma','behance','upwork']},
+ {q:'Recomiendas productos o cursos de otras empresas y ganas una comisión cada vez que alguien compra con tu enlace. No necesitas crear el producto ni encargarte de envíos o soporte.',
+  h:['Recomendar con honestidad','Escribir o grabar reseñas útiles','Saber qué busca tu audiencia'],
+  p:['Elige un tema, por ejemplo tecnología barata para estudiantes.','Únete a un programa de afiliados de productos que sí usarías.','Crea contenido útil (reseñas, comparativas o listas) con tu enlace.','Avisa siempre que es un enlace de afiliado y revisa qué productos se venden más.'],
+  t:[['Reseñas y comparativas','Videos o artículos que comparan dos productos.'],['Listas y guías','“5 apps gratis para estudiar” con enlaces.'],['Cupones y ofertas','Compartes descuentos en una comunidad o canal de mensajes.']],
+  v:['No necesitas inventario ni producto propio','Costo inicial de $0','Puede generar ingresos mientras duermes'],c:['Necesitas visitas para ganar','Las comisiones suelen ser pequeñas','Dependes de las reglas de cada programa'],f:['hotmart','notion','canva','linktree']},
+ {q:'UGC significa contenido generado por usuarios. Creas videos y fotos con estilo de persona real que las marcas usan en sus anuncios y redes. No necesitas muchos seguidores: vendes tu capacidad de hacer videos naturales y convincentes.',
+  h:['Grabar y editar videos cortos','Hablar con naturalidad a la cámara','Seguir las indicaciones de una marca'],
+  p:['Graba 3 videos de muestra con productos que tengas en casa.','Arma tu portafolio en una carpeta compartida o una página gratis.','Escribe a marcas pequeñas y busca ofertas para creadores en redes y plataformas.','Entrega el video con un buen gancho inicial, cobra por pieza y pide una reseña.'],
+  t:[['Reseña de producto','Muestras y opinas sobre un producto.'],['Tutorial o antes y después','Enseñas cómo se usa en la vida diaria.'],['Video testimonial','Hablas a cámara contando tu experiencia.']],
+  v:['No necesitas audiencia propia','Empiezas con tu celular','Cada video se paga por separado'],c:['Dependes de que las marcas te contacten','Hay que mejorar la edición con práctica','Los pagos al inicio suelen ser bajos'],f:['capcut','canva','pexels','drive']},
+ {q:'Un infoproducto es conocimiento empaquetado: una guía, unas plantillas o un mini-curso que resuelve un problema concreto. Lo creas una vez y lo puedes vender muchas veces, sin inventario.',
+  h:['Explicar de forma simple','Organizar ideas en pasos','Diseño básico para presentarlo bien'],
+  p:['Elige un problema muy concreto, por ejemplo “organizar mis horarios de la prepa”.','Crea una primera versión corta: una guía de 10 páginas o una plantilla en Notion.','Pruébala con 5 personas, pide opiniones y mejórala.','Ponle precio, súbela a una plataforma y compártela en tus redes.'],
+  t:[['Plantillas','Presupuestos, horarios o planes listos para usar.'],['Guías y ebooks','Manuales cortos paso a paso.'],['Mini-cursos o talleres','Clases grabadas o en vivo sobre un tema.']],
+  v:['Lo creas una vez y lo vendes muchas veces','Costo de inicio bajo','Escalable: más ventas sin más trabajo'],c:['Necesitas una forma de promocionarlo','Debe resolver algo real, no solo informar','Requiere actualizarlo con el tiempo'],f:['notion','canva','gumroad','forms']},
+ {q:'Print on demand significa “impreso bajo pedido”: vendes ropa o accesorios con tus diseños sin comprar inventario. Una empresa imprime cada pedido solo cuando alguien compra y lo envía por ti.',
+  h:['Diseño gráfico básico','Elegir un nicho con identidad','Promoción en redes'],
+  p:['Elige un tema para un grupo específico, por ejemplo ciclistas o gamers.','Diseña 5 estampados y crea imágenes de muestra en camisetas o tazas.','Conecta tu tienda con un proveedor de impresión y fija un precio con margen.','Promociona tus diseños en redes y revisa cuáles se venden.'],
+  t:[['Camisetas y sudaderas','Diseños para comunidades o aficiones.'],['Tazas y accesorios','Regalos personalizados.'],['Stickers y pósters','Productos pequeños y baratos de enviar.']],
+  v:['No guardas inventario','Combinas creatividad y negocio','Puedes probar muchos diseños sin riesgo'],c:['El margen por prenda es pequeño','Los envíos pueden tardar','No controlas la calidad al 100%'],f:['canva','figma','printful','printify']},
+ {q:'Ayudas a negocios pequeños (tiendas, cafés, escuelas de baile) a ahorrar tiempo con asistentes de IA y automatizaciones: respuestas a clientes, publicaciones programadas, recordatorios. Vendes horas ahorradas, no código.',
+  h:['Curiosidad por la IA','Explicar de forma sencilla a no técnicos','Organización de procesos'],
+  p:['Aprende a usar asistentes de IA y una herramienta de automatización.','Detecta una tarea repetitiva en un negocio cercano, como responder las mismas preguntas.','Crea una solución de prueba gratis y mide cuánto tiempo ahorra.','Cobra la configuración y una mensualidad pequeña de mantenimiento.'],
+  t:[['Atención al cliente','Respuestas automáticas a preguntas frecuentes.'],['Contenido automatizado','Ideas y publicaciones programadas.'],['Pedidos y citas','Recordatorios y hojas de cálculo conectadas.']],
+  v:['Alta demanda y poca competencia local','Empiezas con herramientas gratuitas','Ingresos mensuales recurrentes'],c:['Hay que seguir aprendiendo cada mes','Debes cuidar los datos de los clientes','Algunos negocios desconfían de la IA'],f:['chatgpt','claude','zapier','make']},
+ {q:'Un Micro-SaaS es un programa pequeño en internet que resuelve un problema concreto y se cobra por suscripción mensual (SaaS significa “software como servicio”). Por ejemplo, una app que organiza las tareas de un grupo de estudio.',
+  h:['Programación básica (JavaScript o Python)','Resolver problemas con lógica','Diseñar pantallas sencillas'],
+  p:['Encuentra un problema pequeño de un grupo específico.','Programa una primera versión con una sola función.','Pruébala con 5 usuarios gratis y mejórala.','Publícala, activa cobros mensuales y sigue mejorando.'],
+  t:[['Herramientas para un nicho','Una calculadora o planificador especializado.'],['Extensiones y bots','Mejoran apps que ya usan, como el navegador o Discord.'],['Apps de automatización','Ahorran un trabajo repetitivo a un negocio.']],
+  v:['Ingresos recurrentes y escalables','Costos bajos de publicación','Aprendes habilidades muy valoradas'],c:['La curva de aprendizaje es alta','Tarda en dar frutos','Debes dar soporte y mantenimiento'],f:['vscode','github','vercel','fcc']},
+ {q:'Montas una tienda en línea para vender productos. Con dropshipping un proveedor envía el pedido directo al cliente, así que no guardas inventario. Tú eliges productos, los promocionas y atiendes a los clientes.',
+  h:['Elegir productos y proveedores','Publicidad y redes sociales','Atención al cliente'],
+  p:['Elige un nicho y de 5 a 10 productos con buenas reseñas.','Crea tu tienda y revisa tiempos de envío y calidad del proveedor.','Promociona con contenido orgánico y, si puedes, pequeños anuncios.','Atiende pedidos y dudas, y revisa tu margen en cada venta.'],
+  t:[['Dropshipping','El proveedor envía por ti.'],['Productos propios o hechos a mano','Tú fabricas y envías: velas, pulseras, etc.'],['Reventa local','Compras barato a mayoristas y revendes.']],
+  v:['Puedes vender a todo el país o al mundo','No necesitas inventario con dropshipping','Escala con publicidad'],c:['Requiere dinero para anuncios','Los márgenes son ajustados','Los problemas de envío dañan tu reputación'],f:['canva','ga','shopify','stripe']}];
+const DED=['3 a 5 h','5 a 10 h','más de 10 h'];let pendingWhy='';
+const sect=(n,ic,t,body)=>`<section class="mblock"><h2><span class="ib"><i data-lucide="${ic}"></i></span>${n}. ${t}</h2>${body}</section>`;
+function renderModelo(i){i=Math.max(0,Math.min(8,i||0));const m=MODELS[i],d=MD[i],s=MSC[i];
+ const why=pendingWhy?`<div class="why"><i data-lucide="sparkles"></i><span>${pendingWhy}</span></div>`:'';pendingWhy='';
+ $('#v-modelo').innerHTML=`<div class="mtop"><button class="btn ghost" data-go="modelos">← Volver a todos los modelos</button>
+  <div class="mchips">${SHORT.map((x,j)=>`<button class="chip ${j===i?'on':''}" data-go="modelo#${j}">${j+1}. ${x}</button>`).join('')}</div></div>
+  <div class="mhero">${IMG(MIMG[i],'',m.n)}<div class="mhero-in"><span class="ibadge"><i data-lucide="${MICON[i]}"></i></span><span class="tag ${m.b===0?'zero':''}">Inversión: ${m.inv}</span><h1>0${i+1} · ${m.n}</h1><p>${m.mon}</p></div></div>${why}
+  ${sect(1,'lightbulb','¿Qué es?',`<div class="card"><p class="lead" style="margin:0">${d.q}</p></div>`)}
+  ${sect(2,'list-checks','Características generales',`<div class="grid"><div class="card"><h3>Inversión inicial</h3><p><b>${m.inv}</b></p><div class="rates" style="grid-template-columns:1fr">${rate('Nivel de inversión',s[0])}</div></div>
+   <div class="card"><h3>Tiempo estimado</h3><p>Primer ingreso: <b>${m.tm}</b>.<br>Dedicación sugerida: <b>${DED[MS[i][0]]} por semana</b>.</p><div class="rates" style="grid-template-columns:1fr">${rate('Esfuerzo',s[1],'o')}</div></div>
+   <div class="card"><h3>Habilidades clave</h3><ul>${d.h.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`)}
+  ${sect(3,'rocket','¿Cómo funciona? En 4 pasos',`<div class="grid">${d.p.map((x,k)=>`<div class="card"><div class="n">0${k+1}</div><p>${x}</p></div>`).join('')}</div>`)}
+  ${sect(4,'layers','Tipos o subtipos',`<div class="grid">${d.t.map(x=>`<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>`)}
+  ${sect(5,'award','Ventajas y desventajas',`<div class="proscons"><div class="card pro"><h3>Ventajas</h3><ul>${d.v.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="card con"><h3>Desventajas</h3><ul>${d.c.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`)}
+  ${sect(6,'wrench','Herramientas gratuitas para arrancar hoy',`<div class="grid">${d.f.map(k=>{const t=TL[k];return `<div class="card tcard"><span class="ib"><i data-lucide="wrench"></i></span><div><h3>${t[0]}</h3><p>${t[2]}</p><a class="btn blue" target="_blank" rel="noopener" href="${t[1]}">Abrir sitio oficial ↗</a></div></div>`}).join('')}</div>
+   <a class="ylink" target="_blank" rel="noopener" href="${ytSearch(m.q)}">Aprender más en YouTube ↗</a>`)}
+  <div class="mnav">${i>0?`<button class="btn ghost" data-go="modelo#${i-1}">← ${SHORT[i-1]}</button>`:'<span></span>'}<button class="btn ghost" data-go="modelos">Todos los modelos</button>${i<8?`<button class="btn blue" data-go="modelo#${i+1}">${SHORT[i+1]} →</button>`:'<span></span>'}</div>`;
+ decorate($('#v-modelo'));refreshIcons()}
+$('#models').innerHTML=MODELS.map((m,i)=>{const s=MSC[i];
  return `<div class="card" id="m-${i}"><div class="banner">${IMG(MIMG[i],'',m.n)}<span class="ibadge"><i data-lucide="${MICON[i]}"></i></span><span class="num">0${i+1}</span></div>
  <span class="tag ${m.b===0?'zero':''}">Inversión: ${m.inv}</span><h3>${m.n}</h3><p>${m.que}</p>
  <div class="rates">${rate('Inversión',s[0])}${rate('Esfuerzo',s[1],'o')}${rate('Escala',s[2])}</div>
- <p><b>Monetización:</b> ${m.mon}</p><p><b>Primer ingreso:</b> ${m.tm}</p><p><b>Herramientas:</b> ${m.tools}</p>
- ${VBTN(k,m.q)}${VDET(m.tem,'Temario sugerido del curso:')}</div>`}).join('');
+ <button class="btn blue" data-go="modelo#${i}">Ver ficha completa →</button></div>`}).join('');
 
 /* ===== HERRAMIENTAS ===== */
 const TICON=['image','pen-tool','clapperboard','git-branch','rocket','monitor','notebook-pen','message-circle','brain','credit-card','shopping-bag','activity'];
-const TBAN=['photo-1561070791-2526d30994b8','photo-1555066931-4365d14bab8c','photo-1454165804606-c3d57bc86b40'];
+const TBAN=['photo-1561070791-2526d30994b5|photo-1522202176988-66273c2fd55f','photo-1498050108023-c5249f4df085|photo-1461749280684-dccba630e2f6','photo-1677442136019-21780ecad995|photo-1518770660439-4636190af475']; // diseño | código | IA (IDs verificados)
 $('#tools').innerHTML=TOOLCATS.map((c,ci)=>`<div class="cbanner" id="tc-${ci}">${IMG(TBAN[ci])}<span>${c}</span></div><div class="grid">`+
  TOOLS.map((t,i)=>[t,i]).filter(([t])=>t[0]===ci).map(([t,i])=>`<div class="card tcard" id="t-${i}"><span class="ib"><i data-lucide="${TICON[i]}"></i></span><div><h3>${t[1]}</h3><span class="tag">${t[2]}</span><p>${t[3]}</p><p><b>Gratis:</b> ${t[4]}<br><b>De pago:</b> ${t[5]}</p><a class="btn blue" target="_blank" rel="noopener" href="${t[6]}">Sitio oficial</a></div></div>`).join('')+'</div>').join('');
 
-/* ===== CURSOS: temario, nivel, duración y enlace oficial (sin videos) ===== */
-const CIMG=['photo-1522202176988-66273c2fd55f','photo-1503676260728-1c00da094a0b','photo-1556761175-5973dc0f32e7','photo-1519389950473-47ba0277781c','photo-1434030216411-0b793f4b4173','photo-1517694712202-14dd9538aa97'];
-$('#courses').innerHTML=COURSES.map((c,i)=>`<div class="card" id="cu-${i}"><div class="banner">${IMG(CIMG[i],'',c[0])}<span class="ibadge"><i data-lucide="graduation-cap"></i></span></div>
+const CCAT=[['Diseño y Marketing','palette','photo-1561070791-2526d30994b5|photo-1522202176988-66273c2fd55f'],['Programación y Web','code','photo-1498050108023-c5249f4df085|photo-1461749280684-dccba630e2f6'],['IA y Productividad','sparkles','photo-1677442136019-21780ecad995|photo-1518770660439-4636190af475'],['Negocios y Finanzas','briefcase','photo-1554224155-6726b3ff858f|photo-1522202176988-66273c2fd55f']];
+/* ===== CURSOS: 3 o más por categoría, con temario, nivel, duración y enlace oficial (sin videos) ===== */
+$('#courses').innerHTML=CCAT.map((cat,ci)=>`<h3 class="catitle" id="cg-${ci}"><span class="ib"><i data-lucide="${cat[1]}"></i></span>${cat[0]}</h3><div class="grid wide">`+
+ COURSES.map((c,i)=>[c,i]).filter(([c])=>c[6]===ci).map(([c,i])=>`<div class="card" id="cu-${i}"><div class="banner">${IMG(cat[2],'',c[0])}<span class="ibadge"><i data-lucide="graduation-cap"></i></span></div>
  <h3>${c[0]}</h3><div class="facts"><div><b>Nivel</b>${c[4]}</div><div><b>Duración aprox.</b>${c[5]}</div></div><p>${c[1]}</p>
  <p><b>Temario:</b></p><ul>${c[3].map(x=>`<li>${x}</li>`).join('')}</ul>
- <a class="btn blue" target="_blank" rel="noopener" href="${c[2]}">Ir al curso oficial ↗</a></div>`).join('');
+ <a class="btn blue" target="_blank" rel="noopener" href="${c[2]}">Ir al curso oficial ↗</a></div>`).join('')+'</div>').join('');
 
 /* ===== CASOS: portada temática + foto de Wikipedia (o avatar SVG) ===== */
 const CIC=['dumbbell','apple','code','cookie','cup','shirt'];
 const CCOVER=['photo-1534438327276-14e5300c3a48','photo-1563805042-7684c019e1cb','photo-1555066931-4365d14bab8c','photo-1499636136210-6f4ee915583e','photo-1621263764928-df1444c5e859','photo-1507679799987-c73779587ccf'];
-const AVSVG=k=>`<svg viewBox="0 0 80 80" aria-label="Avatar"><defs><linearGradient id="ag${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><circle cx="40" cy="40" r="40" fill="url(#ag${k})"/><circle cx="40" cy="31" r="13" fill="#0B0F19" opacity=".85"/><path d="M14 72c3-16 14-22 26-22s23 6 26 22a40 40 0 0 1-52 0z" fill="#0B0F19" opacity=".85"/></svg>`;
+// Avatar ilustrado (se usa solo si no hay foto real): [fondo1, fondo2, piel, cabello, camiseta]
+const AVP=[['#0e7490','#1e3a8a','#f1c9a5','#3b2a1e','#f59e0b'],['#1e3a8a','#0e7490','#f3d2b3','#b45309','#2563eb'],['#2563eb','#06b6d4','#f1c9a5','#1f2937','#06b6d4'],['#b45309','#1e3a8a','#c68642','#111827','#f59e0b'],['#06b6d4','#2563eb','#8d5524','#111827','#f59e0b'],['#1e3a8a','#b45309','#8d5524','#111827','#06b6d4']];
+const AVSVG=k=>{const p=AVP[k];return `<svg viewBox="0 0 80 80" aria-label="Avatar ilustrado"><defs><linearGradient id="ag${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient></defs><circle cx="40" cy="40" r="40" fill="url(#ag${k})"/><path d="M12 80c2-16 14-22 28-22s26 6 28 22z" fill="${p[4]}"/><circle cx="40" cy="36" r="14" fill="${p[2]}"/><path d="M26 35c0-12 8-18 15-18s13 6 13 18c-3-6-8-9-14-9s-11 3-14 9z" fill="${p[3]}"/><circle cx="35" cy="38" r="1.6" fill="#1f2937"/><circle cx="45" cy="38" r="1.6" fill="#1f2937"/><path d="M35 44q5 4 10 0" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`};
 $('#cases').innerHTML=CASES.map((c,i)=>`<div class="card" id="c-${i}"><div class="cover"><span class="cico"><i data-lucide="${CIC[i]}"></i></span><img src="${P(CCOVER[i])}" alt="${esc(c.p)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
  <div class="avwrap" id="av-${i}">${AVSVG(i)}</div>
  <h3>${c.n} · ${c.p}</h3>
  <div class="facts"><div><b>Edad al empezar</b>${c.age}</div><div><b>Capital inicial</b>${c.cap}</div><div style="grid-column:1/-1"><b>Facturación / logro</b>${c.fac}</div></div>
  <p class="lesson"><b>Lección clave:</b> ${c.l}</p>
  <button class="btn blue" data-case="${i}">Ver historia y estrategia</button><a class="btn ghost" target="_blank" rel="noopener" href="${c.src}">Fuente ↗</a></div>`).join('');
-// Foto real: API de Wikipedia (imagen principal del artículo, alojada en Wikimedia Commons)
-function loadPhotos(){CASES.forEach(async(c,i)=>{try{
- const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&titles='+encodeURIComponent(c.w)+'&prop=pageimages&format=json&pithumbsize=300&redirects=1&origin=*');
- const pg=Object.values((await r.json()).query.pages)[0],u=pg&&pg.thumbnail&&pg.thumbnail.source;if(!u)throw new Error('sin foto');
- const img=new Image();img.alt=c.n;img.title='Foto: Wikimedia Commons';img.referrerPolicy='no-referrer';
- img.onload=()=>{const el=$('#av-'+i);el.textContent='';el.appendChild(img)};img.src=u}catch(_){/* queda el avatar SVG */}})}
+// Foto real: 1) Wikipedia (imagen principal del artículo) y 2) respaldo en Wikimedia Commons.
+// En Commons solo se acepta un archivo cuyo nombre contenga el apellido, para no mostrar a otra persona.
+const okHost=u=>/^https:\/\/upload\.wikimedia\.org\//.test(u||'');
+async function wikiPhoto(c){
+ try{const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&titles='+encodeURIComponent(c.w)+'&prop=pageimages&format=json&pithumbsize=300&redirects=1&origin=*');
+  const pg=Object.values((await r.json()).query.pages)[0],u=pg&&pg.thumbnail&&pg.thumbnail.source;if(okHost(u))return u}catch(_){}
+ try{const r=await fetch('https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('filetype:bitmap '+c.n)+'&gsrnamespace=6&gsrlimit=5&prop=imageinfo&iiprop=url&iiurlwidth=300&format=json&origin=*');
+  const last=norm(c.n.split(' ').pop()).replace(/[^a-z]/g,''),pgs=Object.values(((await r.json()).query||{}).pages||{});
+  const hit=pgs.find(p=>norm(p.title||'').replace(/[^a-z]/g,'').includes(last)&&p.imageinfo&&okHost(p.imageinfo[0].thumburl));if(hit)return hit.imageinfo[0].thumburl}catch(_){}
+ return null}
+function loadPhotos(){CASES.forEach(async(c,i)=>{const u=await wikiPhoto(c);if(!u)return;const img=new Image();img.alt=c.n;img.title='Foto: Wikimedia Commons';img.referrerPolicy='no-referrer';
+ img.onload=()=>{const el=$('#av-'+i);el.textContent='';el.appendChild(img)};img.src=u})}
 loadPhotos();
 function openCase(i){const c=CASES[i];$('#mbody').innerHTML=`<h3>${c.n} · ${c.p}</h3><h4>Historia</h4><p>${c.s}</p><h4>Estrategia clave</h4><p>${c.l}</p><h4>Con cuánto empezó</h4><p>${c.cap}</p><h4>Resultado</h4><p>${c.fac}</p><a class="btn blue" target="_blank" rel="noopener" href="${c.src}">Leer la fuente ↗</a>`;$('#modal').classList.add('on')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-case]');if(b)openCase(+b.dataset.case)});
@@ -416,7 +522,7 @@ function quiz(){const box=$('#quiz');
   box.innerHTML=`<div class="bar"><i style="width:${qi/QUIZ.length*100}%"></i></div><small>Pregunta ${qi+1} de ${QUIZ.length}</small><h3>${q}</h3>`+o.map((x,j)=>`<button class="opt" data-o="${j}">${x[0]}</button>`).join('');return}
  const ord=score.map((s,i)=>i).sort((a,b)=>score[b]-score[a]),t=ord[0],pct=Math.round(score[t]/QUIZ.length*100);
  box.innerHTML=`<h3>Tu perfil dominante: ${MODELS[t].n}</h3><div class="bar"><i style="width:${pct}%"></i></div><p>Afinidad: <b>${pct}%</b> · Segunda opción: ${MODELS[ord[1]].n} (${Math.round(score[ord[1]]/QUIZ.length*100)}%)</p>
- <button class="btn red" data-go="modelos#m-${t}">Ver ficha de este modelo</button><button class="btn ghost" id="qr">Repetir test</button>`}
+ <button class="btn red" data-go="modelo#${t}">Ver ficha de este modelo</button><button class="btn ghost" id="qr">Repetir test</button>`}
 $('#quiz').addEventListener('click',e=>{const o=e.target.closest('[data-o]');
  if(o){score[QUIZ[qi][1][+o.dataset.o][1]]++;qi++;quiz()}
  if(e.target.id==='qr'){qi=0;score=Array(9).fill(0);quiz()}});quiz();
