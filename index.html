@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>INNOVA | Emprendimiento Digital Juvenil</title>
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <!-- NAVBAR en 3 zonas: logo | menú | buscador + Quiz -->
@@ -93,7 +93,7 @@
 <!-- NOTICIAS: RSS automático + publicación manual -->
 <section class="view" id="v-noticias">
   <div class="nhead"><h2><span class="ib"><i data-lucide="newspaper"></i></span>Noticias de startups y tech</h2>
-    <div class="row" style="margin:0"><button class="btn ghost" id="nrefresh"><i data-lucide="refresh-cw"></i>Actualizar titulares</button><button class="btn ghost" id="nadd"><i data-lucide="plus"></i>Publicar noticia</button></div></div>
+    <div class="row" style="margin:0"><button class="btn ghost" id="nrefresh"><i data-lucide="refresh-cw"></i>Actualizar titulares</button><button class="btn ghost" id="nlogin"><i data-lucide="lock"></i>Acceso Editor / Owner</button><button class="btn ghost" id="nadd" hidden><i data-lucide="plus"></i>Publicar noticia</button><button class="btn ghost" id="nexport" hidden><i data-lucide="note"></i>Copiar código</button><button class="btn ghost" id="nlogout" hidden>Salir del modo editor</button></div></div>
   <p id="nstatus" class="lead"></p>
   <div class="grid wide" id="news"></div>
 </section>
@@ -122,8 +122,24 @@
   <p id="n-err" class="lead" style="color:#fca5a5"></p>
   <button class="btn blue" id="n-save">Guardar noticia</button></div></div>
 
-<footer class="foot"><div id="foot-nav" class="foot-nav"></div><p>© 2026 INNOVA · Proyecto académico de Ingeniería en Software · Emprendimiento Digital Juvenil</p></footer>
-<script src="app.js?v=3"></script>
+<!-- Modal acceso Editor / Owner -->
+<div id="pm" class="modal"><div class="mbox" style="max-width:420px"><button id="px" class="mclose" aria-label="Cerrar">✕</button>
+  <h3>Acceso Editor / Owner</h3><p class="lead" style="margin-top:0">Escribe la clave de administrador para publicar noticias.</p>
+  <input id="pin" class="input" type="password" placeholder="Clave" autocomplete="off">
+  <p id="pin-err" class="lead" style="color:#fcd34d;margin:0 0 8px"></p>
+  <button class="btn blue" id="pin-ok">Desbloquear</button></div></div>
+
+<footer class="foot"><div id="foot-nav" class="foot-nav"></div>
+  <div class="team"><h4>Equipo de desarrollo</h4>
+    <ul>
+      <li>Castañeda Alcaraz Angel Nayed</li>
+      <li>Aragón Valenzuela Karem Lizbeth</li>
+      <li>García Rodríguez Wiver Alfonso</li>
+      <li>Fierro Zazueta Nayeli Daniela</li>
+      <li>Cota Ramírez Luis Antonio</li>
+    </ul>
+  </div><p>© 2026 INNOVA · Proyecto académico de Ingeniería en Software · Emprendimiento Digital Juvenil</p></footer>
+<script src="app.js?v=4"></script>
 <script>
 /* Diagnóstico: avisa si no se cargaron styles.css o app.js (deben estar en la misma carpeta que index.html) */
 window.addEventListener('load',function(){var f=[];
