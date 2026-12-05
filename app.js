@@ -3,6 +3,17 @@ const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 
+/* ===== CONFIGURACIÓN EDITABLE ===== */
+// Clave del modo Editor/Owner de Noticias. Está en el código visible: sirve para evitar publicaciones accidentales, no es seguridad real.
+const ADMIN_PIN='INNOVA2026';
+// Fotos de los 6 emprendedores: archivos locales en la misma carpeta que index.html.
+// Si dejas una vacía, la página busca esa foto en Wikipedia y luego en Wikimedia Commons.
+const FOTOS_EMPRENDEDORES={'Ben Francis':'ben.jpg','Fraser Doherty':'fraser.jpg',"Nick D'Aloisio":'nick.jpg','Cory Nieves':'cory.jpg','Mikaila Ulmer':'mikaila.jpg','Moziah Bridges':'moziah.jpg'};
+// Video o entrevista de cada emprendedor: pega el ID de YouTube (11 caracteres, lo que va después de v= en la URL).
+const VIDEOS_CASOS={'Ben Francis':'','Fraser Doherty':'',"Nick D'Aloisio":'','Cory Nieves':'','Mikaila Ulmer':'','Moziah Bridges':''};
+// Banner de "Diseño y Edición" (Herramientas): pega aquí la URL de una foto (https://images.unsplash.com/...). Vacío = ilustración integrada.
+const BANNER_DISENO='';
+
 /* ===== VIDEOS: clave -> ID de YouTube (11 caracteres). m0-m8 modelos, c0-c5 cursos, k0-k5 casos.
    Solo hay IDs verificados de freeCodeCamp (JavaScript y Python). Completa el resto pegando el ID
    (lo que va después de "v=" en la URL). Si está vacío, se muestra el resumen escrito y un botón de búsqueda. */
@@ -106,9 +117,9 @@ const QUIZ=[ // [pregunta,[[opción, índice de modelo 0-8]]]
  ['¿Qué tan rápido quieres resultados?',[['Rápido',3],['Puedo esperar meses por audiencia',0],['Mediano plazo',5],['Ingresos recurrentes',6]]],
  ['¿Qué te motiva más?',[['Reconocimiento',0],['Autonomía',1],['Escalar un negocio',8],['Impactar enseñando',4]]]];
 
-const SEED=[{id:1,n:'Valeria M.',t:'Empecé con Canva y un perfil de Instagram; en dos meses conseguí mi primer cliente freelance. ¡Valida antes de invertir!',d:'2026-11-02',r:[{n:'Diego R.',t:'Gracias por compartir, ¿qué nicho elegiste?'}]},
- {id:2,n:'Carlos T.',t:'El quiz me recomendó Micro-SaaS y justo estaba aprendiendo JavaScript. Los cursos gratis de freeCodeCamp me ayudaron mucho.',d:'2026-11-08',r:[]},
- {id:3,n:'Ana L.',t:'Reseña de la página: clara y útil. Me gustaría ver más casos de emprendedoras latinoamericanas.',d:'2026-11-15',r:[]}];
+const SEED=[{id:1,likes:5,n:'Valeria M.',t:'Empecé con Canva y un perfil de Instagram; en dos meses conseguí mi primer cliente freelance. ¡Valida antes de invertir!',d:'2026-11-02',r:[{n:'Diego R.',t:'Gracias por compartir, ¿qué nicho elegiste?'}]},
+ {id:2,likes:3,n:'Carlos T.',t:'El quiz me recomendó Micro-SaaS y justo estaba aprendiendo JavaScript. Los cursos gratis de freeCodeCamp me ayudaron mucho.',d:'2026-11-08',r:[]},
+ {id:3,likes:1,n:'Ana L.',t:'Reseña de la página: clara y útil. Me gustaría ver más casos de emprendedoras latinoamericanas.',d:'2026-11-15',r:[]}];
 
 const COURSES=[ // [nombre, descripción, enlace oficial, temario, nivel, duración aprox., categoría]
  ['Google Actívate','Curso gratuito de marketing digital de Google, con certificado.','https://learndigital.withgoogle.com/activate',['Presencia y marca en línea','Marketing en redes y buscadores','Analítica web básica','Comercio electrónico'],'Principiante','Unas 40 h, a tu ritmo',0],
@@ -172,8 +183,8 @@ const IC={bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h
  trending:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4.5a3.5 3.5 0 0 1 0 7M22 21c0-3-2-5-4-5.8"/>',
  refresh:'<path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12A9 9 0 0 1 18.5 5.8L21 8M21 3v5h-5M3 21v-5h5"/>',
- plus:'<path d="M12 5v14M5 12h14"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',sliders:'<path d="M4 6h9M19 6h1M4 12h1M11 12h9M4 18h11M21 18h-1"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',activity:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'};
-const ICA={lightbulb:'bulb',brain:'bulb','list-checks':'list','flask-conical':'flask','book-open':'book','share-2':'share','pen-tool':'pen','shopping-cart':'cart','shopping-bag':'cart',store:'cart',
+ plus:'<path d="M12 5v14M5 12h14"/>',thumbs:'<path d="M7 10v11H3V10zM7 10l4-8a2 2 0 0 1 2 2v4h6a2 2 0 0 1 2 2.3l-1.4 7a2 2 0 0 1-2 1.7H7"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',sliders:'<path d="M4 6h9M19 6h1M4 12h1M11 12h9M4 18h11M21 18h-1"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',activity:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'};
+const ICA={'thumbs-up':'thumbs',lightbulb:'bulb',brain:'bulb','list-checks':'list','flask-conical':'flask','book-open':'book','share-2':'share','pen-tool':'pen','shopping-cart':'cart','shopping-bag':'cart',store:'cart',
  clapperboard:'video',laptop:'monitor','notebook-pen':'note','message-circle':'message','message-square':'message','credit-card':'card','graduation-cap':'grad','git-branch':'git',smartphone:'phone',
  'cup-soda':'cup',newspaper:'news',calculator:'calc','trending-up':'trending','refresh-cw':'refresh'};
 // Reemplaza cada <i data-lucide="x"> por su SVG inline (funciona sin internet)
@@ -184,8 +195,8 @@ const refreshIcons=(root=document)=>{root.querySelectorAll('i[data-lucide]').for
 const FB='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12306b"/><stop offset="1" stop-color="#0B0F19"/></linearGradient><pattern id="p" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#06b6d4" opacity=".25"/></pattern></defs><rect width="800" height="450" fill="url(#g)"/><rect width="800" height="450" fill="url(#p)"/></svg>');
 const P=id=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=80`;
 // IMG acepta varias candidatas separadas por | : si una falla, prueba la siguiente y al final usa el respaldo
-const IMG=(src,cls='',alt='')=>{const [f,...r]=String(src).split('|');return `<img class="${cls}" src="${esc(/^https?:/.test(f)?f:P(f))}" data-c="${esc(r.join('|'))}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" onerror="imgNext(this)">`};
-function imgNext(el){const r=(el.dataset.c||'').split('|').filter(Boolean);if(r.length){el.dataset.c=r.slice(1).join('|');el.src=/^https?:/.test(r[0])?r[0]:P(r[0])}else{el.onerror=null;el.src=FB}}
+const IMG=(src,cls='',alt='')=>{const [f,...r]=String(src).split('|');return `<img class="${cls}" src="${esc(/^(https?:|data:)/.test(f)?f:P(f))}" data-c="${esc(r.join('|'))}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" onerror="imgNext(this)">`};
+function imgNext(el){const r=(el.dataset.c||'').split('|').filter(Boolean);if(r.length){el.dataset.c=r.slice(1).join('|');el.src=/^(https?:|data:)/.test(r[0])?r[0]:P(r[0])}else{el.onerror=null;el.src=FB}}
 // Icono + descripción de cada opción de los menús ("icono|descripción")
 const MI={'¿Qué es emprender digitalmente?':'lightbulb|Mentalidad y conceptos base','Guía paso a paso (6 etapas)':'list-checks|De la idea al crecimiento','Glosario emprendedor':'book-open|Vocabulario clave','Diseño y Marketing':'palette|Cursos de diseño y marketing','Programación y Web':'code|Cursos para programar','IA y Productividad':'sparkles|Cursos de IA','Negocios y Finanzas':'briefcase|Cursos de negocios y dinero',
  'Contenido y Marca':'megaphone|Audiencia y marca personal','Creación de Contenido':'video|Videos, podcasts y posts','Marketing de Afiliados':'share-2|Comisiones por recomendar','UGC / Creador para Marcas':'camera|Videos auténticos para marcas',
@@ -398,6 +409,15 @@ const MD=[
   p:['Elige un nicho y de 5 a 10 productos con buenas reseñas.','Crea tu tienda y revisa tiempos de envío y calidad del proveedor.','Promociona con contenido orgánico y, si puedes, pequeños anuncios.','Atiende pedidos y dudas, y revisa tu margen en cada venta.'],
   t:[['Dropshipping','El proveedor envía por ti.'],['Productos propios o hechos a mano','Tú fabricas y envías: velas, pulseras, etc.'],['Reventa local','Compras barato a mayoristas y revendes.']],
   v:['Puedes vender a todo el país o al mundo','No necesitas inventario con dropshipping','Escala con publicidad'],c:['Requiere dinero para anuncios','Los márgenes son ajustados','Los problemas de envío dañan tu reputación'],f:['canva','ga','shopify','stripe']}];
+const MX=['Puedes empezar hoy con tu celular y un tema que ya disfrutas. Si eres menor de edad, pide ayuda a una persona adulta para abrir cuentas y cobrar, porque muchas plataformas exigen ser mayor de edad para recibir pagos.',
+ 'Un buen primer paso es ayudar a alguien conocido, como la tienda de un familiar o un club de tu escuela, y pedirle una reseña. Antes de cobrar, escribe qué incluye cada proyecto, cuánto cuesta y cuántas correcciones puedes hacer.',
+ 'Empieza recomendando solo productos que ya usas y en los que confías: tu credibilidad vale más que cualquier comisión. Avisa siempre cuando un enlace es de afiliado y revisa que el programa acepte participantes de tu edad y país.',
+ 'No necesitas equipo profesional: luz de ventana, un celular estable y buen sonido bastan. Practica con 3 videos de productos que tengas en casa antes de contactar marcas y quédate con los que se vean más naturales.',
+ 'Piensa en algo que tus compañeros te piden seguido, como apuntes, plantillas o tips de estudio, y conviértelo en un archivo claro. Empieza con una versión gratuita pequeña para ganar confianza y después ofrece la versión completa.',
+ 'Tu mayor reto no es dibujar, sino elegir un tema que a un grupo concreto le guste usar. Crea primero 3 diseños, pregunta a 10 personas cuál prefieren y manda a imprimir solo lo que más guste.',
+ 'Piensa en negocios que conozcas: la cafetería de tu barrio, una tienda de ropa o el gimnasio. Regálales una pequeña automatización de prueba, mide el tiempo que ahorran y así consigues tu primer caso de éxito.',
+ 'No necesitas una gran idea: muchas apps útiles resuelven una sola tarea pequeña. Si estás aprendiendo a programar, empieza con una herramienta para ti y tus amigos, y solo cuando funcione piensa en cobrarla.',
+ 'Antes de gastar en anuncios, vende primero a tu círculo cercano para comprobar que el producto gusta. Revisa con calma cuánto cuesta el envío y cuánto tarda, porque eso decide si tus clientes volverán a comprar.'];
 const DED=['3 a 5 h','5 a 10 h','más de 10 h'];let pendingWhy='';
 const sect=(n,ic,t,body)=>`<section class="mblock"><h2><span class="ib"><i data-lucide="${ic}"></i></span>${n}. ${t}</h2>${body}</section>`;
 function renderModelo(i){i=Math.max(0,Math.min(8,i||0));const m=MODELS[i],d=MD[i],s=MSC[i];
@@ -405,7 +425,7 @@ function renderModelo(i){i=Math.max(0,Math.min(8,i||0));const m=MODELS[i],d=MD[i
  $('#v-modelo').innerHTML=`<div class="mtop"><button class="btn ghost" data-go="modelos">← Volver a todos los modelos</button>
   <div class="mchips">${SHORT.map((x,j)=>`<button class="chip ${j===i?'on':''}" data-go="modelo#${j}">${j+1}. ${x}</button>`).join('')}</div></div>
   <div class="mhero">${IMG(MIMG[i],'',m.n)}<div class="mhero-in"><span class="ibadge"><i data-lucide="${MICON[i]}"></i></span><span class="tag ${m.b===0?'zero':''}">Inversión: ${m.inv}</span><h1>0${i+1} · ${m.n}</h1><p>${m.mon}</p></div></div>${why}
-  ${sect(1,'lightbulb','¿Qué es?',`<div class="card"><p class="lead" style="margin:0">${d.q}</p></div>`)}
+  ${sect(1,'lightbulb','¿Qué es?',`<div class="card que"><p class="lead">${d.q}</p><p class="lead"><b>En la práctica:</b> ${MX[i]}</p></div>`)}
   ${sect(2,'list-checks','Características generales',`<div class="grid"><div class="card"><h3>Inversión inicial</h3><p><b>${m.inv}</b></p><div class="rates" style="grid-template-columns:1fr">${rate('Nivel de inversión',s[0])}</div></div>
    <div class="card"><h3>Tiempo estimado</h3><p>Primer ingreso: <b>${m.tm}</b>.<br>Dedicación sugerida: <b>${DED[MS[i][0]]} por semana</b>.</p><div class="rates" style="grid-template-columns:1fr">${rate('Esfuerzo',s[1],'o')}</div></div>
    <div class="card"><h3>Habilidades clave</h3><ul>${d.h.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`)}
@@ -424,14 +444,21 @@ $('#models').innerHTML=MODELS.map((m,i)=>{const s=MSC[i];
 
 /* ===== HERRAMIENTAS ===== */
 const TICON=['image','pen-tool','clapperboard','git-branch','rocket','monitor','notebook-pen','message-circle','brain','credit-card','shopping-bag','activity'];
-const TBAN=['photo-1561070791-2526d30994b5|photo-1522202176988-66273c2fd55f','photo-1498050108023-c5249f4df085|photo-1461749280684-dccba630e2f6','photo-1677442136019-21780ecad995|photo-1518770660439-4636190af475']; // diseño | código | IA (IDs verificados)
+const DISENO_SVG='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12306b"/><stop offset="1" stop-color="#0B0F19"/></linearGradient></defs><rect width="800" height="450" fill="url(#bg)"/><rect y="372" width="800" height="78" fill="#0f172a"/><rect y="368" width="800" height="6" fill="#1e293b"/><rect x="150" y="48" width="500" height="304" rx="16" fill="#1f2937"/><rect x="164" y="62" width="472" height="276" rx="8" fill="#0B0F19"/><rect x="340" y="352" width="120" height="20" fill="#374151"/><rect x="290" y="366" width="220" height="8" rx="4" fill="#4b5563"/><rect x="164" y="62" width="44" height="276" fill="#111827"/><circle cx="186" cy="90" r="9" fill="#06b6d4"/><rect x="177" y="112" width="18" height="18" rx="3" fill="#2563eb"/><path d="M177 168l9-18 9 18z" fill="#f59e0b"/><circle cx="186" cy="190" r="8" fill="none" stroke="#9ca3af" stroke-width="3"/><rect x="178" y="212" width="16" height="3" fill="#9ca3af"/><rect x="178" y="224" width="16" height="3" fill="#9ca3af"/><rect x="164" y="62" width="472" height="28" fill="#111827" opacity=".0"/><rect x="224" y="78" width="300" height="244" rx="4" fill="#f8fafc"/><circle cx="318" cy="170" r="54" fill="#2563eb"/><rect x="354" y="140" width="130" height="86" rx="12" fill="#f59e0b"/><path d="M250 300l62-76 62 76z" fill="#06b6d4"/><rect x="392" y="248" width="104" height="12" rx="6" fill="#0B0F19" opacity=".75"/><rect x="392" y="270" width="70" height="9" rx="4" fill="#0B0F19" opacity=".4"/><rect x="262" y="116" width="112" height="112" fill="none" stroke="#06b6d4" stroke-width="3" stroke-dasharray="7 5"/><rect x="256" y="110" width="12" height="12" fill="#fff" stroke="#06b6d4" stroke-width="2"/><rect x="368" y="110" width="12" height="12" fill="#fff" stroke="#06b6d4" stroke-width="2"/><rect x="256" y="222" width="12" height="12" fill="#fff" stroke="#06b6d4" stroke-width="2"/><rect x="368" y="222" width="12" height="12" fill="#fff" stroke="#06b6d4" stroke-width="2"/><rect x="536" y="62" width="100" height="276" fill="#111827"/><rect x="546" y="76" width="80" height="20" rx="4" fill="#2563eb"/><rect x="546" y="104" width="80" height="20" rx="4" fill="#1f2937"/><rect x="546" y="132" width="80" height="20" rx="4" fill="#1f2937"/><rect x="546" y="160" width="80" height="20" rx="4" fill="#1f2937"/><circle cx="560" cy="226" r="11" fill="#2563eb"/><circle cx="586" cy="226" r="11" fill="#06b6d4"/><circle cx="612" cy="226" r="11" fill="#f59e0b"/><circle cx="560" cy="256" r="11" fill="#f8fafc"/><circle cx="586" cy="256" r="11" fill="#9ca3af"/><circle cx="612" cy="256" r="11" fill="#0B0F19" stroke="#4b5563" stroke-width="2"/><g transform="rotate(-10 110 330)"><rect x="40" y="296" width="140" height="84" rx="10" fill="#1f2937"/><rect x="52" y="306" width="116" height="64" rx="5" fill="#0f172a"/><path d="M70 350q18-28 36-6t34-24" stroke="#06b6d4" stroke-width="4" fill="none" stroke-linecap="round"/></g><path d="M150 360l70-30" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/><rect x="690" y="322" width="46" height="48" rx="8" fill="#2563eb"/><path d="M736 334q18 0 18 16t-18 16" stroke="#2563eb" stroke-width="6" fill="none"/></svg>');
+const TBAN=[(BANNER_DISENO?BANNER_DISENO+'|':'')+DISENO_SVG,'photo-1498050108023-c5249f4df085|photo-1461749280684-dccba630e2f6','photo-1677442136019-21780ecad995|photo-1518770660439-4636190af475']; // diseño | código | IA
 $('#tools').innerHTML=TOOLCATS.map((c,ci)=>`<div class="cbanner" id="tc-${ci}">${IMG(TBAN[ci])}<span>${c}</span></div><div class="grid">`+
  TOOLS.map((t,i)=>[t,i]).filter(([t])=>t[0]===ci).map(([t,i])=>`<div class="card tcard" id="t-${i}"><span class="ib"><i data-lucide="${TICON[i]}"></i></span><div><h3>${t[1]}</h3><span class="tag">${t[2]}</span><p>${t[3]}</p><p><b>Gratis:</b> ${t[4]}<br><b>De pago:</b> ${t[5]}</p><a class="btn blue" target="_blank" rel="noopener" href="${t[6]}">Sitio oficial</a></div></div>`).join('')+'</div>').join('');
 
 const CCAT=[['Diseño y Marketing','palette','photo-1561070791-2526d30994b5|photo-1522202176988-66273c2fd55f'],['Programación y Web','code','photo-1498050108023-c5249f4df085|photo-1461749280684-dccba630e2f6'],['IA y Productividad','sparkles','photo-1677442136019-21780ecad995|photo-1518770660439-4636190af475'],['Negocios y Finanzas','briefcase','photo-1554224155-6726b3ff858f|photo-1522202176988-66273c2fd55f']];
-/* ===== CURSOS: 3 o más por categoría, con temario, nivel, duración y enlace oficial (sin videos) ===== */
+/* ===== CURSOS: 3 o más por categoría. Cada tarjeta tiene su imagen, su insignia de plataforma y un color de acento propio ===== */
+// Mismo orden que COURSES. Cada curso tiene su imagen; si una no carga, prueba la siguiente (separadas por |)
+const CIMGS=['photo-1522202176988-66273c2fd55f','photo-1460925895917-afdab827c52f|photo-1561070791-2526d30994b5|photo-1522202176988-66273c2fd55f','photo-1519389950473-47ba0277781c|photo-1522202176988-66273c2fd55f',DISENO_SVG,
+ 'photo-1498050108023-c5249f4df085','photo-1461749280684-dccba630e2f6','photo-1517694712202-14dd9538aa97|photo-1498050108023-c5249f4df085',
+ 'photo-1677442136019-21780ecad995','photo-1485827404703-89b55fcc595e|photo-1518770660439-4636190af475','photo-1518770660439-4636190af475',
+ 'photo-1554224155-6726b3ff858f','photo-1503676260728-1c00da094a0b|photo-1554224155-6726b3ff858f','photo-1434030216411-0b793f4b4173|photo-1554224155-6726b3ff858f','photo-1556761175-5973dc0f32e7|photo-1554224155-6726b3ff858f'];
+const PLAT=['Google','Google','HubSpot','Canva','freeCodeCamp','Microsoft','Harvard','Helsinki','DataCamp','Microsoft','Santander','Khan Academy','Coursera','HubSpot'];
 $('#courses').innerHTML=CCAT.map((cat,ci)=>`<h3 class="catitle" id="cg-${ci}"><span class="ib"><i data-lucide="${cat[1]}"></i></span>${cat[0]}</h3><div class="grid wide">`+
- COURSES.map((c,i)=>[c,i]).filter(([c])=>c[6]===ci).map(([c,i])=>`<div class="card" id="cu-${i}"><div class="banner">${IMG(cat[2],'',c[0])}<span class="ibadge"><i data-lucide="graduation-cap"></i></span></div>
+ COURSES.map((c,i)=>[c,i]).filter(([c])=>c[6]===ci).map(([c,i],j)=>`<div class="card cc acc${j%3}" id="cu-${i}"><div class="banner">${IMG(CIMGS[i],'',c[0])}<span class="plat">${PLAT[i]}</span><span class="ibadge"><i data-lucide="graduation-cap"></i></span></div>
  <h3>${c[0]}</h3><div class="facts"><div><b>Nivel</b>${c[4]}</div><div><b>Duración aprox.</b>${c[5]}</div></div><p>${c[1]}</p>
  <p><b>Temario:</b></p><ul>${c[3].map(x=>`<li>${x}</li>`).join('')}</ul>
  <a class="btn blue" target="_blank" rel="noopener" href="${c[2]}">Ir al curso oficial ↗</a></div>`).join('')+'</div>').join('');
@@ -443,11 +470,11 @@ const CCOVER=['photo-1534438327276-14e5300c3a48','photo-1563805042-7684c019e1cb'
 const AVP=[['#0e7490','#1e3a8a','#f1c9a5','#3b2a1e','#f59e0b'],['#1e3a8a','#0e7490','#f3d2b3','#b45309','#2563eb'],['#2563eb','#06b6d4','#f1c9a5','#1f2937','#06b6d4'],['#b45309','#1e3a8a','#c68642','#111827','#f59e0b'],['#06b6d4','#2563eb','#8d5524','#111827','#f59e0b'],['#1e3a8a','#b45309','#8d5524','#111827','#06b6d4']];
 const AVSVG=k=>{const p=AVP[k];return `<svg viewBox="0 0 80 80" aria-label="Avatar ilustrado"><defs><linearGradient id="ag${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient></defs><circle cx="40" cy="40" r="40" fill="url(#ag${k})"/><path d="M12 80c2-16 14-22 28-22s26 6 28 22z" fill="${p[4]}"/><circle cx="40" cy="36" r="14" fill="${p[2]}"/><path d="M26 35c0-12 8-18 15-18s13 6 13 18c-3-6-8-9-14-9s-11 3-14 9z" fill="${p[3]}"/><circle cx="35" cy="38" r="1.6" fill="#1f2937"/><circle cx="45" cy="38" r="1.6" fill="#1f2937"/><path d="M35 44q5 4 10 0" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`};
 $('#cases').innerHTML=CASES.map((c,i)=>`<div class="card" id="c-${i}"><div class="cover"><span class="cico"><i data-lucide="${CIC[i]}"></i></span><img src="${P(CCOVER[i])}" alt="${esc(c.p)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
- <div class="avwrap" id="av-${i}">${AVSVG(i)}</div>
+ <div class="avwrap" id="av-${i}">${FOTOS_EMPRENDEDORES[c.n]?`<img src="${esc(FOTOS_EMPRENDEDORES[c.n])}" alt="${esc(c.n)}" loading="lazy" onerror="avFallback(${i})">`:AVSVG(i)}</div>
  <h3>${c.n} · ${c.p}</h3>
  <div class="facts"><div><b>Edad al empezar</b>${c.age}</div><div><b>Capital inicial</b>${c.cap}</div><div style="grid-column:1/-1"><b>Facturación / logro</b>${c.fac}</div></div>
  <p class="lesson"><b>Lección clave:</b> ${c.l}</p>
- <button class="btn blue" data-case="${i}">Ver historia y estrategia</button><a class="btn ghost" target="_blank" rel="noopener" href="${c.src}">Fuente ↗</a></div>`).join('');
+ <button class="btn blue" data-case="${i}">Ver historia y estrategia</button><button class="btn red" data-cvid="${i}"><i data-lucide="play"></i>Ver video / entrevista</button><a class="btn ghost" target="_blank" rel="noopener" href="${c.src}">Fuente ↗</a></div>`).join('');
 // Foto real: 1) Wikipedia (imagen principal del artículo) y 2) respaldo en Wikimedia Commons.
 // En Commons solo se acepta un archivo cuyo nombre contenga el apellido, para no mostrar a otra persona.
 const okHost=u=>/^https:\/\/upload\.wikimedia\.org\//.test(u||'');
@@ -458,9 +485,15 @@ async function wikiPhoto(c){
   const last=norm(c.n.split(' ').pop()).replace(/[^a-z]/g,''),pgs=Object.values(((await r.json()).query||{}).pages||{});
   const hit=pgs.find(p=>norm(p.title||'').replace(/[^a-z]/g,'').includes(last)&&p.imageinfo&&okHost(p.imageinfo[0].thumburl));if(hit)return hit.imageinfo[0].thumburl}catch(_){}
  return null}
-function loadPhotos(){CASES.forEach(async(c,i)=>{const u=await wikiPhoto(c);if(!u)return;const img=new Image();img.alt=c.n;img.title='Foto: Wikimedia Commons';img.referrerPolicy='no-referrer';
+// Si el archivo local no se encuentra, se muestra el avatar ilustrado en lugar de una imagen rota
+function avFallback(i){$('#av-'+i).innerHTML=AVSVG(i)}
+function loadPhotos(){CASES.forEach(async(c,i)=>{if(FOTOS_EMPRENDEDORES[c.n])return;const u=await wikiPhoto(c);if(!u)return;const img=new Image();img.alt=c.n;img.title='Foto: Wikimedia Commons';img.referrerPolicy='no-referrer';
  img.onload=()=>{const el=$('#av-'+i);el.textContent='';el.appendChild(img)};img.src=u})}
 loadPhotos();
+function openCaseVideo(i){const c=CASES[i],id=VIDEOS_CASOS[c.n],yt=id?'https://www.youtube.com/watch?v='+id:ytSearch(c.q+' entrevista');
+ $('#mbody').innerHTML=`<h3>${c.n} · ${c.p}</h3>`+(id?`<iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(c.n)}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`:`<div class="novid"><b>Video por configurar</b><span>Aún no hay un ID de video asignado a ${esc(c.n)} (objeto VIDEOS_CASOS en app.js). Mientras tanto, puedes buscar su entrevista en YouTube.</span></div>`)+
+  `<div class="vbar"><a class="btn blue" target="_blank" rel="noopener" href="${yt}">Abrir directamente en YouTube ↗</a></div><p>${c.s}</p>`;$('#modal').classList.add('on');refreshIcons()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cvid]');if(b)openCaseVideo(+b.dataset.cvid)});
 function openCase(i){const c=CASES[i];$('#mbody').innerHTML=`<h3>${c.n} · ${c.p}</h3><h4>Historia</h4><p>${c.s}</p><h4>Estrategia clave</h4><p>${c.l}</p><h4>Con cuánto empezó</h4><p>${c.cap}</p><h4>Resultado</h4><p>${c.fac}</p><a class="btn blue" target="_blank" rel="noopener" href="${c.src}">Leer la fuente ↗</a>`;$('#modal').classList.add('on')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-case]');if(b)openCase(+b.dataset.case)});
 
@@ -478,6 +511,7 @@ const NEWS_LOCAL=[
  {t:'Micro-SaaS: software pequeño, ingresos recurrentes',c:'Tecnología',f:'2026-11-01',s:'TechCrunch',r:'Productos de nicho cobrados por suscripción que un solo desarrollador puede mantener.',u:'https://techcrunch.com',img:'photo-1517694712202-14dd9538aa97'}];
 const RSS='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://es.wired.com/feed/rss');
 const NKEY='innova_news_user';
+let adminOn=false;try{adminOn=sessionStorage.getItem('innova_admin')==='1'}catch(_){}
 let userNews;try{userNews=JSON.parse(localStorage.getItem(NKEY))||[]}catch(_){userNews=[]}
 const saveNews=()=>{try{localStorage.setItem(NKEY,JSON.stringify(userNews))}catch(_){}};
 let liveNews=null,newsTried=false,nStatus='Mostrando noticias locales.';
@@ -488,7 +522,7 @@ function nCard(n,ui){return `<div class="card"><div>${IMG(n.img||NEWS_LOCAL[0].i
  <h3 style="margin-top:8px">${esc(n.t)}</h3><p>${esc(n.r)}</p>
  <a class="btn blue" target="_blank" rel="noopener" href="${esc(safeUrl(n.u))}">Leer más</a>${ui!==undefined?`<button class="btn ghost" data-ndel="${ui}">Eliminar</button>`:''}</div>`}
 function renderNews(){const base=liveNews||NEWS_LOCAL;
- $('#news').innerHTML=userNews.map((n,i)=>nCard(n,i)).join('')+base.map(n=>nCard(n)).join('');
+ $('#news').innerHTML=userNews.map((n,i)=>nCard(n,adminOn?i:undefined)).join('')+base.map(n=>nCard(n)).join('');
  $('#nstatus').textContent=nStatus;refreshIcons()}
 async function loadNews(force){if(newsTried&&!force)return;newsTried=true;
  $('#nstatus').textContent='Actualizando titulares…';
@@ -502,18 +536,26 @@ async function loadNews(force){if(newsTried&&!force)return;newsTried=true;
  catch(_){liveNews=null;nStatus='Sin conexión o feed no disponible: mostrando noticias locales.'}
  renderNews()}
 $('#nrefresh').onclick=()=>loadNews(true);
-$('#nadd').onclick=()=>{$('#n-err').textContent='';$('#nm').classList.add('on')};
+// Modo Editor/Owner: solo con la clave se desbloquea publicar, eliminar y copiar el código de las noticias propias
+function applyAdmin(){['nadd','nexport','nlogout'].forEach(id=>$('#'+id).hidden=!adminOn);$('#nlogin').hidden=adminOn;renderNews()}
+$('#nlogin').onclick=()=>{$('#pin-err').textContent='';$('#pin').value='';$('#pm').classList.add('on');setTimeout(()=>$('#pin').focus(),50)};
+$('#pin-ok').onclick=()=>{if($('#pin').value===ADMIN_PIN){adminOn=true;try{sessionStorage.setItem('innova_admin','1')}catch(_){}$('#pm').classList.remove('on');applyAdmin()}else $('#pin-err').textContent='Clave incorrecta.'};
+$('#pin').onkeydown=e=>{if(e.key==='Enter')$('#pin-ok').click()};
+$('#px').onclick=()=>$('#pm').classList.remove('on');$('#pm').onclick=e=>{if(e.target.id==='pm')$('#pm').classList.remove('on')};
+$('#nlogout').onclick=()=>{adminOn=false;try{sessionStorage.removeItem('innova_admin')}catch(_){}applyAdmin()};
+$('#nadd').onclick=()=>{if(!adminOn)return;$('#n-err').textContent='';$('#nm').classList.add('on')};
+$('#nexport').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(userNews,null,1));$('#nstatus').textContent='Código copiado: pégalo dentro de NEWS_LOCAL en app.js para que todos los visitantes vean esas noticias.'}catch(_){$('#nstatus').textContent='No se pudo copiar automáticamente en este navegador.'}};
 $('#nx').onclick=()=>$('#nm').classList.remove('on');
 $('#nm').onclick=e=>{if(e.target.id==='nm')$('#nm').classList.remove('on')};
-$('#n-save').onclick=()=>{const t=$('#n-t').value.trim(),r=$('#n-r').value.trim(),u=$('#n-u').value.trim(),im=$('#n-i').value.trim();
+$('#n-save').onclick=()=>{if(!adminOn)return;const t=$('#n-t').value.trim(),r=$('#n-r').value.trim(),u=$('#n-u').value.trim(),im=$('#n-i').value.trim();
  if(!t||!r)return $('#n-err').textContent='El título y el resumen son obligatorios.';
  if(u&&!/^https?:\/\//i.test(u))return $('#n-err').textContent='El enlace debe empezar con http:// o https://';
  if(im&&!/^https?:\/\//i.test(im))return $('#n-err').textContent='La imagen debe ser una URL http(s).';
  userNews.unshift({t,c:$('#n-c').value.trim()||'General',f:new Date().toISOString().slice(0,10),s:'Comunidad INNOVA',r,u:u||'#',img:im||NEWS_LOCAL[4].img});
  saveNews();['n-t','n-c','n-i','n-r','n-u'].forEach(id=>$('#'+id).value='');$('#nm').classList.remove('on');renderNews()};
-$('#news').onclick=e=>{const i=e.target.dataset.ndel;if(i===undefined)return;userNews.splice(+i,1);saveNews();renderNews()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#nm').classList.remove('on')});
-renderNews();
+$('#news').onclick=e=>{const i=e.target.dataset.ndel;if(i===undefined||!adminOn)return;userNews.splice(+i,1);saveNews();renderNews()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#nm').classList.remove('on');$('#pm').classList.remove('on')}});
+applyAdmin();
 
 /* ===== QUIZ (10 preguntas, 9 modelos) ===== */
 let qi=0,score=Array(9).fill(0);
@@ -527,16 +569,29 @@ $('#quiz').addEventListener('click',e=>{const o=e.target.closest('[data-o]');
  if(o){score[QUIZ[qi][1][+o.dataset.o][1]]++;qi++;quiz()}
  if(e.target.id==='qr'){qi=0;score=Array(9).fill(0);quiz()}});quiz();
 
-/* ===== FORO (localStorage) ===== */
-const KEY='innova_posts';let posts;try{posts=JSON.parse(localStorage.getItem(KEY))||SEED}catch(_){posts=SEED}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(posts))}catch(_){}};
-function renderPosts(){$('#posts').innerHTML=posts.slice().reverse().map(p=>`<div class="card post"><b>${esc(p.n)}</b> <small>${p.d}</small><p>${esc(p.t)}</p>
- ${p.r.map(r=>`<div class="reply"><b>${esc(r.n)}</b><p>${esc(r.t)}</p></div>`).join('')}
- <div class="rf"><input class="input" placeholder="Tu nombre" maxlength="40" id="rn-${p.id}" style="max-width:150px"><input class="input" placeholder="Responder…" maxlength="300" id="rt-${p.id}"><button class="btn blue" data-r="${p.id}">Responder</button></div></div>`).join('')}
+/* ===== FORO: likes, orden por likes y máximo 50 comentarios destacados ===== */
+const KEY='innova_posts',LKEY='innova_likes',MAX_POSTS=50;
+let posts;try{posts=JSON.parse(localStorage.getItem(KEY))||SEED}catch(_){posts=SEED}
+let liked;try{liked=new Set(JSON.parse(localStorage.getItem(LKEY))||[])}catch(_){liked=new Set()}
+posts.forEach(p=>{p.likes=p.likes||0;p.r=p.r||[];p.r.forEach(r=>r.likes=r.likes||0)});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(posts));localStorage.setItem(LKEY,JSON.stringify([...liked]))}catch(_){}};
+// Si hay más de 50, elimina el menos relevante: el de menos likes y, si empatan, el más antiguo.
+// El comentario recién publicado (keepId) nunca se elimina en el mismo momento.
+function trimPosts(keepId){while(posts.length>MAX_POSTS){let k=-1;posts.forEach((p,i)=>{if(p.id===keepId)return;if(k<0||p.likes<posts[k].likes||(p.likes===posts[k].likes&&p.id<posts[k].id))k=i});if(k<0)break;posts.splice(k,1)}}
+trimPosts();
+const sortedPosts=()=>posts.slice().sort((a,b)=>b.likes-a.likes||b.id-a.id); // más likes arriba; a igualdad, el más reciente
+const likeBtn=(key,n)=>`<button class="like ${liked.has(key)?'on':''}" data-like="${key}" aria-pressed="${liked.has(key)}" title="Me gusta"><i data-lucide="thumbs-up"></i><span>${n}</span></button>`;
+function renderPosts(){const top=sortedPosts();
+ $('#posts').innerHTML=`<p class="pcount">${top.length} de ${MAX_POSTS} comentarios destacados · ordenados por likes</p>`+top.map(p=>`<div class="card post"><div class="post-head"><div><b>${esc(p.n)}</b> <small>${p.d}</small></div>${likeBtn('p:'+p.id,p.likes)}</div><p>${esc(p.t)}</p>
+ ${p.r.map((r,k)=>`<div class="reply"><b>${esc(r.n)}</b><p>${esc(r.t)}</p>${likeBtn('r:'+p.id+':'+k,r.likes)}</div>`).join('')}
+ <div class="rf"><input class="input" placeholder="Tu nombre" maxlength="40" id="rn-${p.id}" style="max-width:150px"><input class="input" placeholder="Responder…" maxlength="300" id="rt-${p.id}"><button class="btn blue" data-r="${p.id}">Responder</button></div></div>`).join('');refreshIcons()}
 $('#p-send').onclick=()=>{const n=$('#p-name').value.trim()||'Anónimo',t=$('#p-text').value.trim();if(!t)return;
- posts.push({id:Date.now(),n,t,d:new Date().toISOString().slice(0,10),r:[]});save();$('#p-text').value='';renderPosts()};
-$('#posts').onclick=e=>{const id=e.target.dataset.r;if(!id)return;const t=$('#rt-'+id).value.trim();if(!t)return;
- posts.find(p=>p.id==id).r.push({n:$('#rn-'+id).value.trim()||'Anónimo',t});save();renderPosts()};
+ const id=Date.now();posts.push({id,n,t,d:new Date().toISOString().slice(0,10),likes:0,r:[]});trimPosts(id);save();$('#p-text').value='';renderPosts()};
+$('#posts').onclick=e=>{const lk=e.target.closest('[data-like]');
+ if(lk){const key=lk.dataset.like,[kind,pid,idx]=key.split(':'),p=posts.find(x=>x.id==pid),tgt=p&&(kind==='p'?p:p.r[+idx]);if(!tgt)return;
+  if(liked.has(key)){liked.delete(key);tgt.likes=Math.max(0,tgt.likes-1)}else{liked.add(key);tgt.likes++}save();renderPosts();return}
+ const id=e.target.dataset.r;if(!id)return;const t=$('#rt-'+id).value.trim();if(!t)return;
+ posts.find(p=>p.id==id).r.push({n:$('#rn-'+id).value.trim()||'Anónimo',t,likes:0});save();renderPosts()};
 renderPosts();
 ['#v-inicio','#v-fundamentos','#v-modelos','#v-herramientas','#v-casos'].forEach(q=>decorate($(q)));
 go('inicio');
